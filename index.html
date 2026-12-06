@@ -350,12 +350,34 @@ function beep(freqs, dur, type, vol){
     });
   } catch(e){}
 }
+/* le vrai pet (fart.m4a, enregistré) ; le pet synthétique sert de secours tant qu'il n'est pas chargé */
+var FART_RAW = null, FART_BUF = null;
+if (location.protocol!=="file:") try { fetch("fart.m4a").then(function(r){ return r.ok ? r.arrayBuffer() : null; }).then(function(b){ FART_RAW = b; if (AC) decodeFart(); }).catch(function(){}); } catch(e){}
+function decodeFart(){
+  if (!FART_RAW || FART_BUF || !AC) return;
+  var raw = FART_RAW; FART_RAW = null;
+  try { AC.decodeAudioData(raw, function(b){ FART_BUF = b; }, function(){}); } catch(e){}
+}
 function actx(){
   AC = AC || new (window.AudioContext||window.webkitAudioContext)();
   if (AC.state==="suspended") AC.resume();
+  decodeFart();
   return AC;
 }
 function fart(){
+  if (!D.settings.sound) return;
+  try {
+    actx();
+    if (FART_BUF){
+      var src = AC.createBufferSource(), g = AC.createGain();
+      src.buffer = FART_BUF; g.gain.value = 1;
+      src.connect(g); g.connect(AC.destination); src.start();
+      return;
+    }
+  } catch(e){}
+  fartSynth();
+}
+function fartSynth(){
   if (!D.settings.sound) return;
   try {
     actx();
@@ -1107,6 +1129,7 @@ function confetti(){
 }
 
 /* ---------- événements ---------- */
+document.addEventListener("touchstart", function(){ if (D.settings.sound) try { actx(); } catch(e){} }, {passive:true, once:true});
 document.addEventListener("click", function(ev){
   var el = ev.target.closest("[data-a]"); if (!el) return;
   if (el.dataset.a==="closesheet" && ev.target.closest("[data-stop]") && el.classList.contains("sheet-bg")) return;
@@ -1197,7 +1220,7 @@ document.addEventListener("gesturestart", function(e){ e.preventDefault(); });
 if (D.current && D.current.locked && !D.current.winner) armNext();
 render();
 if ("serviceWorker" in navigator && location.protocol!=="file:") navigator.serviceWorker.register("sw.js").catch(function(){});
-window.__DD = {D:function(){return D;}};
+window.__DD = {D:function(){return D;}, fartReady:function(){ return FART_BUF ? FART_BUF.duration : 0; }};
 })();
 </script>
 </body>

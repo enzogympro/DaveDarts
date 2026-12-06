@@ -1,0 +1,12 @@
+import { webkit, devices } from "/Users/enzosignes/Desktop/RushGym/node_modules/playwright/index.mjs";
+import { createServer } from "node:http"; import { readFileSync } from "node:fs"; import { extname, join } from "node:path";
+const T = {".html":"text/html",".m4a":"audio/mp4",".js":"text/javascript",".png":"image/png",".webmanifest":"application/manifest+json"};
+const srv = createServer((q,r)=>{ const f = join(process.cwd(), decodeURIComponent(q.url.split("?")[0]==="/"?"/index.html":q.url.split("?")[0])); try{ r.writeHead(200,{"content-type":T[extname(f)]||"application/octet-stream"}); r.end(readFileSync(f)); }catch{ r.writeHead(404); r.end(); } }).listen(8787);
+const b = await webkit.launch(); const ctx = await b.newContext({...devices["iPhone 15"]}); const p = await ctx.newPage();
+const errs=[]; p.on("pageerror",e=>errs.push(e.message));
+await p.goto("http://localhost:8787/"); await p.waitForTimeout(500);
+await p.evaluate(()=>{ window.__DD.D().settings.popups=false; });
+await p.click('[data-a="newp"]'); await p.fill("#pname","A"); await p.click('[data-a="savep"]');
+await p.click('[data-a="start"]'); await p.click('[data-a="miss"]'); await p.waitForTimeout(800);
+console.log("durée du pet chargé :", await p.evaluate(()=>window.__DD.fartReady()), "s ; erreurs :", errs);
+await b.close(); srv.close();
