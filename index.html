@@ -306,7 +306,38 @@ function beep(freqs, dur, type, vol){
     });
   } catch(e){}
 }
+function fart(){
+  if (!D.settings.sound) return;
+  try {
+    AC = AC || new (window.AudioContext||window.webkitAudioContext)();
+    if (AC.state==="suspended") AC.resume();
+    var t0 = AC.currentTime, dur = 0.55 + Math.random()*0.35;
+    // source : dent de scie grave + bruit, modulée par un LFO pour le côté "qui vibre"
+    var o = AC.createOscillator(); o.type = "sawtooth";
+    var base = 70 + Math.random()*40;
+    o.frequency.setValueAtTime(base*1.4, t0);
+    o.frequency.exponentialRampToValueAtTime(base*0.7, t0+dur);
+    var lfo = AC.createOscillator(), lg = AC.createGain();
+    lfo.frequency.value = 18 + Math.random()*14; lg.gain.value = base*0.45;
+    lfo.connect(lg); lg.connect(o.frequency);
+    var len = Math.floor(AC.sampleRate*dur), buf = AC.createBuffer(1, len, AC.sampleRate), d = buf.getChannelData(0);
+    for (var i=0;i<len;i++) d[i] = (Math.random()*2-1)*0.35;
+    var nz = AC.createBufferSource(); nz.buffer = buf;
+    var f = AC.createBiquadFilter(); f.type = "lowpass"; f.frequency.value = 420; f.Q.value = 6;
+    var am = AC.createGain(), al = AC.createOscillator(), ag = AC.createGain();
+    al.frequency.value = 11 + Math.random()*8; ag.gain.value = 0.5; am.gain.value = 0.6;
+    al.connect(ag); ag.connect(am.gain);
+    var g = AC.createGain();
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(0.5, t0+0.04);
+    g.gain.setValueAtTime(0.5, t0+dur*0.6);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0+dur);
+    o.connect(f); nz.connect(f); f.connect(am); am.connect(g); g.connect(AC.destination);
+    [o,lfo,nz,al].forEach(function(n){ n.start(t0); n.stop(t0+dur+0.05); });
+  } catch(e){}
+}
 var SFX = {
+  fart:fart,
   hit:function(){ beep([660],0.09,"square",0.06); },
   dbl:function(){ beep([660,990],0.08,"square",0.07); },
   tri:function(){ beep([660,990,1320],0.08,"square",0.08); },
@@ -349,7 +380,7 @@ function throwDart(n, m){
   snap();
   var id = curId(g), s = g.st[id], k = g.stats[id], d = {n:n, m:m};
   k.darts++;
-  var sfx = n<=0 ? "miss" : m===3 ? "tri" : m===2 ? "dbl" : "hit";
+  var sfx = n===0 ? "fart" : n<0 ? "miss" : m===3 ? "tri" : m===2 ? "dbl" : "hit";
 
   if (g.mode==="cricket"){
     if (n>0 && CRK.indexOf(n)>=0){
@@ -409,7 +440,7 @@ function enterTurn(v){
   var bust = rem<0 || (dout && rem===1);
   k.darts += 3; k.turns++;
   if (bust){ s.last = -1; SFX.bust(); V.flash = {bust:true, score:s.score}; }
-  else { s.score = rem; s.last = v; k.points += v; k.best = Math.max(k.best, v); SFX[v>=100?"tri":v>0?"hit":"miss"](); V.flash = {v:v}; }
+  else { s.score = rem; s.last = v; k.points += v; k.best = Math.max(k.best, v); SFX[v>=100?"tri":v>0?"hit":"fart"](); V.flash = {v:v}; }
   nextTurn(false, true);
   clearTimeout(V.ft); V.ft = setTimeout(function(){ V.flash = null; render(); }, 1000);
 }
