@@ -6,6 +6,8 @@ const ctx = await b.newContext({ ...devices["iPhone 15"], locale: "fr-FR", color
 const p = await ctx.newPage();
 const errs = []; p.on("pageerror", e => errs.push(e.message)); p.on("console", m => m.type()==="error" && !/font|Origin null/i.test(m.text()) && errs.push(m.text()));
 await p.goto(url); await p.waitForTimeout(800);
+p.on("dialog", d => d.accept());
+await p.evaluate(() => { window.__DD.D().settings.popups = false; });
 const A = (a, v) => p.click(v===undefined ? `[data-a="${a}"]` : `[data-a="${a}"][data-v="${v}"]`);
 const st = () => p.evaluate(() => window.__DD.D());
 async function addPlayer(n){ await A("newp"); await p.fill("#pname", n); await A("savep"); }
@@ -79,8 +81,52 @@ await A("home"); await A("mode","atc"); await A("start");
 await A("ahit","3"); await A("ahit","1");
 g=(await st()).current; assert.equal(g.st[g.players[0]].target, 5);
 await p.screenshot({ path: "shots/8-atc.png" });
-await A("quit"); await A("home"); await A("go","stats");
-await p.screenshot({ path: "shots/9-stats.png", fullPage: true });
+await A("quit"); await A("home");
+// ---- pop-ups ----
+await p.evaluate(() => { window.__DD.D().settings.popups = true; });
+await A("mode","cricket"); await A("start");
+await A("miss"); await A("miss"); await A("miss");
+assert.equal(await p.locator(".pop").count(), 1);
+await p.waitForTimeout(500);
+await p.screenshot({ path: "shots/11-popup-zero.png" });
+await p.click(".pop");
+g=(await st()).current; assert.equal(g.turn, 1); assert.equal(await p.locator(".pop").count(), 0);
+await A("quit"); await A("home"); await A("mode","501"); await A("start");
+await A("inmode","turn");
+await A("quick","180");
+assert.equal(await p.locator(".pop").count(), 1);
+await p.waitForTimeout(500);
+await p.screenshot({ path: "shots/12-popup-180.png" });
+await p.click(".pop");
+await A("quit"); await A("home");
+await p.evaluate(() => { window.__DD.D().settings.popups = false; });
+// ---- solo ----
+await A("solo","1");
+s = await st(); assert.equal(s.last.sel.length, 1);
+await p.screenshot({ path: "shots/13-home-solo.png" });
+await A("mode","cricket"); await A("start");
+g=(await st()).current; assert.equal(g.players.length, 1);
+for (const n of [20,19,18,17,16,15]) await hit(n,3);
+await hit(25,2); await hit(25,1);
+s=await st(); assert.ok(s.current.winner, "solo cricket gagné");
+await A("home"); await A("solo","0");
+// ---- suppression joueur ----
+await addPlayer("Temp");
+let before = (await st()).players.length;
+const tid = (await st()).players.find(x=>x.name==="Temp").id;
+await A("editp", tid); await A("delp");
+assert.equal((await st()).players.length, before-1);
+// ---- onglets stats / historique ----
+await A("go","stats"); await p.waitForTimeout(200);
+await p.screenshot({ path: "shots/14-stats.png", fullPage: true });
+assert.equal(await p.locator(".board").count(), 1);
+await A("go","hist");
+await p.screenshot({ path: "shots/15-hist.png", fullPage: true });
+await p.locator('[data-a="game"]').first().click();
+await p.waitForTimeout(300);
+await p.screenshot({ path: "shots/16-game-detail.png" });
+await p.click(".sheet [data-a=\"closesheet\"]");
+await A("go","home"); await A("start");
 // reload persistence
 await p.reload(); await p.waitForTimeout(500);
 s = await st(); assert.equal(s.players.length, 2); assert.ok(s.current);

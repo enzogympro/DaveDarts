@@ -1,5 +1,5 @@
 /* Dave Darts : ouverture hors ligne. Page en réseau d'abord (3 s), sinon cache. */
-var CACHE = "dd-v2";
+var CACHE = "dd-v3";
 var CORE = ["./", "manifest.webmanifest", "apple-touch-icon.png", "icon-192.png", "icon-512.png"];
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(CORE); }).then(function () { return self.skipWaiting(); }));
