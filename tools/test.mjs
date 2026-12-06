@@ -42,6 +42,22 @@ await p.waitForTimeout(400);
 await p.screenshot({ path: "shots/4-win.png" });
 // x01
 await A("home"); await A("mode","501"); await A("start");
+await p.screenshot({ path: "shots/5b-x01-turn.png" });
+// saisie par tour
+const key = async (str) => { for (const c of str) await A("key", c); await A("ok"); };
+await key("100"); g=(await st()).current; assert.equal(g.st[g.players[0]].score, 401); assert.equal(g.turn, 1);
+await key("179"); g=(await st()).current; assert.equal(g.st[g.players[1]].score, 501); assert.equal(g.turn, 1); // impossible -> refusé
+await A("quick","140"); g=(await st()).current; assert.equal(g.st[g.players[1]].score, 361);
+await A("undo"); g=(await st()).current; assert.equal(g.turn, 1); assert.equal(g.st[g.players[1]].score, 501);
+await A("undo"); g=(await st()).current; assert.equal(g.turn, 0); assert.equal(g.st[g.players[0]].score, 501);
+// checkout par tour
+await p.evaluate(() => { const g=window.__DD.D().current; g.st[g.players[0]].score=50; g.st[g.players[0]].turnStart=50; });
+await key("60"); g=(await st()).current; assert.equal(g.st[g.players[0]].score, 50); assert.equal(g.turn, 1); // bust
+await key("0"); await key("50");
+await p.screenshot({ path: "shots/5c-checkout-sheet.png" });
+await A("fin","2"); s=await st(); assert.equal(s.current.winner, s.current.players[0]); assert.equal(s.current.stats[s.current.players[0]].darts, 5);
+await A("home"); await A("start");
+await A("inmode","dart");
 for (const _ of [1,2,3]) await hit(20,3);
 await p.waitForTimeout(200);
 await p.screenshot({ path: "shots/5-x01-180.png" });
