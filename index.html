@@ -238,6 +238,11 @@ input{font:inherit;color:inherit}
 .pop{position:fixed;inset:0;z-index:45;background:rgba(6,7,9,.78);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:24px;animation:fade .2s}
 .pop-in{width:100%;max-width:380px;background:var(--panel);border-radius:24px;padding:26px 20px 18px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.6);animation:popin .45s cubic-bezier(.2,1.5,.4,1)}
 .pop .pe{font-size:72px;line-height:1.1;animation:wob 1s ease-in-out infinite}
+.pop .pe.sm{font-size:40px;margin-top:2px}
+.pop-in.has-gif{padding-top:12px}
+.pg{border-radius:16px;overflow:hidden;background:#000;display:flex;justify-content:center;align-items:center;min-height:120px}
+.pg video,.pg img{width:100%;max-height:36vh;object-fit:contain;display:block}
+.giphy{font-size:10px;color:var(--dim);text-align:right;margin-top:4px;letter-spacing:.04em}
 .pop .pn{margin-top:10px;font-size:15px;font-weight:600;color:var(--mute)}
 .pop .ps{font-size:56px;font-weight:800;line-height:1.05;margin-top:2px}
 .pop .ps.bad{color:var(--red)} .pop .ps.good{color:var(--acc)} .pop .ps.top{color:var(--yellow)}
@@ -499,18 +504,67 @@ function reaction(mode, v, bust){
   var label = bust ? "BUST" : mode==="cricket" ? v+" marque"+(v>1?"s":"") : mode==="atc" ? v+"/3" : String(v);
   return {e:t[2], cls:t[3], snd:t[4], p:pick(t[5]), label:label};
 }
+/* ---------- GIFs (GIPHY) ---------- */
+var GIPHY_KEY = window.DD_GIPHY_KEY || "";
+var GIF_Q = {
+  legend: ["messi celebration","mbappe celebration","cristiano ronaldo siuu","ronaldo celebration","neymar celebration","messi","mbappe"],
+  top:    ["messi celebration","mbappe celebration","ronaldo celebration","goal celebration","crowd goes wild","champions league celebration"],
+  good:   ["football celebration","goal celebration","lets go","nice","yes celebration","thumbs up"],
+  meh:    ["meh","shrug","not bad","whatever","unimpressed"],
+  bad:    ["football miss","sad football","disappointed","bruh","really"],
+  zero:   ["epic fail","penalty miss","facepalm","fail","football fail"],
+  bust:   ["clown","own goal","oops","facepalm football","you had one job"]
+};
+var GIFS = (function(){
+  try { var c = JSON.parse(localStorage.getItem("dd-gifs")); if (c && Date.now()-c.t < 864e5) return c.g || {}; } catch(e){}
+  return {};
+})();
+var gifBusy = {};
+function gifSave(){ try { localStorage.setItem("dd-gifs", JSON.stringify({t:Date.now(), g:GIFS})); } catch(e){} }
+function gifOn(){ return !!GIPHY_KEY && D.settings.gifs!==false && D.settings.popups!==false && location.protocol!=="file:"; }
+function gifFill(cat){
+  if (!gifOn() || gifBusy[cat] || (GIFS[cat]||[]).length>=4) return;
+  gifBusy[cat] = true;
+  var url = "https://api.giphy.com/v1/gifs/search?api_key="+encodeURIComponent(GIPHY_KEY)+"&q="+encodeURIComponent(pick(GIF_Q[cat]))+
+            "&limit=25&offset="+Math.floor(Math.random()*30)+"&rating=pg&lang=en";
+  fetch(url).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){
+    if (!j || !j.data) return;
+    var list = j.data.map(function(x){
+      var im = x.images || {}, f = im.fixed_height || im.downsized || {};
+      return {mp4: f.mp4 || "", gif: f.url || ""};
+    }).filter(function(x){ return x.mp4 || x.gif; });
+    GIFS[cat] = (GIFS[cat]||[]).concat(list); gifSave();
+  }).catch(function(){}).then(function(){ gifBusy[cat] = false; });
+}
+function gifWarm(){ Object.keys(GIF_Q).forEach(gifFill); }
+function gifTake(cat){
+  if (!gifOn()) return null;
+  var l = GIFS[cat] || [], g = l.length ? l.splice(Math.floor(Math.random()*l.length), 1)[0] : null;
+  gifSave(); gifFill(cat);
+  return g;
+}
+function gifCat(r, bust){
+  if (bust) return "bust";
+  if (r.snd==="fart") return "zero";
+  if (r.snd==="horn") return "legend";
+  return r.cls==="top" ? "top" : r.cls==="good" ? "good" : r.cls==="bad" ? "bad" : "meh";
+}
+
 function showPop(g, id, v, bust){
   if (D.settings.popups===false) return false;
   var r = reaction(g.mode, v, bust);
   var nid = g.players[(g.players.indexOf(id)+1) % g.players.length];
   r.name = P(id).name; r.next = g.players.length>1 ? P(nid).name : null;
+  r.gif = gifTake(gifCat(r, bust));
   V.pop = r;
   setTimeout(function(){ JINGLE[r.snd](); }, 120);
   return true;
 }
 function vPop(){
   var r = V.pop; if (!r) return "";
-  return '<div class="pop" data-a="popnext"><div class="pop-in"><div class="pe">'+r.e+'</div><div class="pn">'+esc(r.name)+'</div><div class="ps '+r.cls+'">'+r.label+'</div><div class="pp">'+esc(r.p)+'</div>'+
+  var gif = "";
+  if (r.gif) gif = '<div class="pg">'+(r.gif.mp4 ? '<video src="'+esc(r.gif.mp4)+'" autoplay muted loop playsinline></video>' : '<img src="'+esc(r.gif.gif)+'" alt="">')+'</div><div class="giphy">Powered by GIPHY</div>';
+  return '<div class="pop" data-a="popnext"><div class="pop-in'+(gif?" has-gif":"")+'">'+gif+'<div class="pe'+(gif?" sm":"")+'">'+r.e+'</div><div class="pn">'+esc(r.name)+'</div><div class="ps '+r.cls+'">'+r.label+'</div><div class="pp">'+esc(r.p)+'</div>'+
     '<div class="pbar"><i></i></div><div class="nx">'+(r.next?'À toi, <b>'+esc(r.next)+'</b> · ':'')+'touche pour continuer</div></div></div>';
 }
 
@@ -1021,7 +1075,8 @@ function vStats(){
   if (a.atcBest) h += '<div class="sec">Horloge</div><div class="card"><div class="sgrid" style="margin-top:0">'+sb(a.atcBest,"Record (darts)")+'</div></div>';
   h += '<div class="sec">Réglages</div><div class="card" style="padding:0">'+
        '<div class="opt" data-a="sound"><div><b>Sons</b><small>Bips, musiques et bruit de pet</small></div><div class="sw'+(D.settings.sound?" on":"")+'"></div></div>'+
-       '<div class="opt" data-a="popups" style="border-top:1px solid var(--line)"><div><b>Pop-ups entre les tours</b><small>Emoji, phrase et musique pendant 5 s</small></div><div class="sw'+(D.settings.popups!==false?" on":"")+'"></div></div></div>';
+       '<div class="opt" data-a="popups" style="border-top:1px solid var(--line)"><div><b>Pop-ups entre les tours</b><small>Emoji, phrase et musique pendant 5 s</small></div><div class="sw'+(D.settings.popups!==false?" on":"")+'"></div></div>'+
+       (GIPHY_KEY ? '<div class="opt" data-a="gifs" style="border-top:1px solid var(--line)"><div><b>GIFs dans les pop-ups</b><small>Messi, Mbappé, ratés… (internet requis)</small></div><div class="sw'+(D.settings.gifs!==false?" on":"")+'"></div></div>' : '')+'</div>';
   return h + '<div class="spacer" style="height:90px"></div>' + tabs("stats");
 }
 function vHist(){
@@ -1167,7 +1222,7 @@ document.addEventListener("click", function(ev){
       if (!D.last.sel.length) return;
       if (D.current && !D.current.winner && !confirm("Une partie est en cours. La remplacer ?")) return;
       D.current = newGame(D.last.mode, D.last.sel.filter(function(id){ return D.players.some(function(p){return p.id===id;}); }), {doubleOut:D.last.doubleOut});
-      D.undo = []; V.view = "game"; V.mult = 1; SFX.close(); save(); render(); break;
+      D.undo = []; V.view = "game"; V.mult = 1; SFX.close(); gifWarm(); save(); render(); break;
     case "resume": V.view = "game"; if (D.current.locked) armNext(); render(); break;
     case "mult": V.mult = +el.dataset.m; SFX.click(); render(); break;
     case "hit":
@@ -1190,7 +1245,7 @@ document.addEventListener("click", function(ev){
     case "home": clearTimeout(timer); V.sheet = null; V.view = "home"; if (D.current && D.current.winner){ D.current = null; D.undo = []; } save(); render(); break;
     case "again":
       var g = D.current, order = g.players.slice(1).concat(g.players.slice(0,1));
-      D.current = newGame(g.mode, order, g.opts); D.undo = []; V.view = "game"; save(); render(); break;
+      D.current = newGame(g.mode, order, g.opts); D.undo = []; V.view = "game"; gifWarm(); save(); render(); break;
     case "go": V.view = v; V.sheet = null; window.scrollTo(0,0); render(); break;
     case "solo":
       D.last.solo = v==="1";
@@ -1203,6 +1258,7 @@ document.addEventListener("click", function(ev){
       if (!confirm("Supprimer cette partie de l'historique ?")) return;
       D.games = D.games.filter(function(x){ return x.id!==V.gid; }); V.sheet = null; save(); render(); break;
     case "popups": D.settings.popups = D.settings.popups===false; save(); render(); break;
+    case "gifs": D.settings.gifs = D.settings.gifs===false; save(); if (D.settings.gifs) gifWarm(); render(); break;
     case "popnext":
       clearTimeout(V.ft);
       if (D.current && D.current.locked) nextTurn(); else { V.pop = null; render(); }
@@ -1218,6 +1274,7 @@ $("#photo").addEventListener("change", function(){ if (this.files[0]) readPhoto(
 document.addEventListener("gesturestart", function(e){ e.preventDefault(); });
 
 if (D.current && D.current.locked && !D.current.winner) armNext();
+if (D.current && !D.current.winner) gifWarm();
 render();
 if ("serviceWorker" in navigator && location.protocol!=="file:") navigator.serviceWorker.register("sw.js").catch(function(){});
 window.__DD = {D:function(){return D;}, fartReady:function(){ return FART_BUF ? FART_BUF.duration : 0; }};
