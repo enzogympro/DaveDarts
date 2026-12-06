@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+ <defs>
+  <radialGradient id="bg" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="#2b1160"/><stop offset=".55" stop-color="#120a2a"/><stop offset="1" stop-color="#05040b"/></radialGradient>
+  <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <filter id="glow2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <pattern id="grid" width="64" height="64" patternUnits="userSpaceOnUse"><path d="M64 0H0V64" fill="none" stroke="#8b5cff" stroke-opacity=".12" stroke-width="2"/></pattern>
+ </defs>
+ <rect width="1024" height="1024" fill="url(#bg)"/>
+ <rect width="1024" height="1024" fill="url(#grid)"/>
+ <g filter="url(#glow)" fill="none">
+  <circle cx="512" cy="540" r="330" stroke="#ff2bd6" stroke-width="26"/>
+  <circle cx="512" cy="540" r="245" stroke="#22e6ff" stroke-width="20"/>
+  <circle cx="512" cy="540" r="160" stroke="#ff2bd6" stroke-width="18"/>
+  <circle cx="512" cy="540" r="78" stroke="#22e6ff" stroke-width="16"/>
+ </g>
+ <g stroke="#8b5cff" stroke-opacity=".35" stroke-width="5">
+  <line x1="512" y1="210" x2="512" y2="870"/><line x1="182" y1="540" x2="842" y2="540"/>
+  <line x1="279" y1="307" x2="745" y2="773"/><line x1="745" y1="307" x2="279" y2="773"/>
+ </g>
+ <circle cx="512" cy="540" r="34" fill="#ff3b5c" filter="url(#glow2)"/>
+ <circle cx="512" cy="540" r="13" fill="#ffe14d"/>
+ <g transform="rotate(-40 512 540)" filter="url(#glow2)">
+  <path d="M512 538 L502 470 H522 Z" fill="#f1efff"/>
+  <rect x="496" y="330" width="32" height="145" rx="12" fill="#22e6ff"/>
+  <rect x="505" y="170" width="14" height="170" rx="7" fill="#f1efff"/>
+  <path d="M512 250 L438 92 L512 140 L586 92 Z" fill="#ff2bd6"/>
+  <path d="M512 250 L512 120" stroke="#ffffff" stroke-opacity=".6" stroke-width="6"/>
+ </g>
+</svg>
