@@ -27,11 +27,22 @@ def clips():
     yield "draw", "Égalité !", 2
     yield "end", "Partie terminée.", 1
     yield "last", "Attention, dernière manche !", 3
+    for n, nom in [(15, "Quinze"), (16, "Seize"), (17, "Dix-sept"), (18, "Dix-huit"), (19, "Dix-neuf"), (20, "Vingt")]:
+        yield "o%d" % n, "%s, ouvert !" % nom, 3
+        yield "f%d" % n, "%s, fermé !" % nom, 1
+    yield "o25", "La bulle est ouverte !", 3
+    yield "f25", "La bulle est fermée !", 1
+    yield "halve", "Aïe ! Score divisé par deux…", 0
+    yield "killer", "Attention… nouveau killer !", 4
+    yield "life", "Une vie en moins !", 3
+    yield "out", "Éliminé !", 2
+    yield "shanghai", "Shanghaï !!!", 5
 
 async def main():
     os.makedirs("voice", exist_ok=True)
     sem = asyncio.Semaphore(4)
     async def one(nom, txt, e):
+        if os.path.exists("voice/%s.mp3" % nom): return
         rate, pitch = style(e)
         async with sem:
             for essai in range(4):

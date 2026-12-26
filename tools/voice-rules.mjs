@@ -67,7 +67,7 @@ await p.screenshot({ path: "shots/v6-podium.png" });
 await A("home"); await A("go","stats"); await p.waitForTimeout(500);
 await p.screenshot({ path: "shots/v7-stats.png" });
 // hors ligne : tous les enregistrements en cache
-await p.waitForFunction(async () => { const c = await caches.open("dd-voix-1"); return (await c.keys()).length === 200; }, null, { timeout: 20000 })
-  .then(() => console.log("200 annonces en cache"), () => console.log("cache non vérifiable ici"));
+await p.waitForFunction(async () => { const c = await caches.open("dd-voix-1"); return (await c.keys()).length === 219; }, null, { timeout: 20000 })
+  .then(() => console.log("219 annonces en cache"), () => console.log("cache non vérifiable ici"));
 console.log("errors:", errs); assert.equal(errs.filter(e => !e.includes("401")).length, 0); console.log("OK");  // 401 = fausse clé GIPHY
 await b.close(); srv.close();
