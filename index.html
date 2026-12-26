@@ -272,6 +272,61 @@ input{font:inherit;color:inherit}
 .hist{width:100%;text-align:left}
 .toast{position:fixed;left:50%;bottom:calc(var(--sab) + 24px);transform:translateX(-50%);background:var(--panel2);padding:12px 18px;border-radius:12px;font-weight:600;z-index:60;animation:fade .2s;white-space:nowrap}
 @media (max-height:700px){.nb{height:46px}.nums.x .nb{height:42px}.keys .nb{height:46px}.ab{height:46px}.mult button{height:38px}.cb td{height:36px}.xb.duo .xp .sc{font-size:46px}.disp-in{height:50px}.quick button{height:34px}}
+/* ---------- habillage « jeu » ---------- */
+body{background:radial-gradient(120% 60% at 50% -10%,rgba(34,197,94,.20),transparent 60%),radial-gradient(90% 50% at 100% 100%,rgba(59,130,246,.14),transparent 60%),var(--bg);background-attachment:fixed}
+#app.enter>*:not(.tabs):not(.startbar):not(.sheet-bg):not(.pop):not(.banner){animation:rise .35s cubic-bezier(.2,.9,.3,1) backwards}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+button:active{transform:scale(.97)}
+.card,.xp,.cb,.rk,.hist,.sbox,.mode{border:1px solid rgba(255,255,255,.07);box-shadow:inset 0 1px 0 rgba(255,255,255,.04),0 8px 20px rgba(0,0,0,.25)}
+.card,.cb,.rk,.hist{background:linear-gradient(160deg,#1f242c,#161a20)}
+.sec{display:flex;align-items:center;gap:8px}
+.sec:before{content:"";width:4px;height:14px;border-radius:2px;background:linear-gradient(#22c55e,#3b82f6)}
+.btn.main{background:linear-gradient(135deg,#4ade80,#16a34a);box-shadow:0 8px 24px rgba(34,197,94,.35);text-transform:uppercase;letter-spacing:.06em;font-weight:900}
+.hero{position:relative;overflow:hidden;border-radius:22px;padding:22px 18px;margin-top:2px;background:linear-gradient(135deg,#123524,#14171c 55%,#2a1620);border:1px solid rgba(255,255,255,.09)}
+.hero h1{font-size:36px;font-weight:900;font-style:italic;line-height:.95;text-transform:uppercase;background:linear-gradient(90deg,#fff 30%,#4ade80);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:6px}
+.hero p{font-size:13px;font-weight:700;color:var(--mute);margin-top:8px;letter-spacing:.14em;text-transform:uppercase}
+.hero svg{position:absolute;right:-34px;top:50%;width:150px;height:150px;margin-top:-75px;opacity:.85;animation:spin 40s linear infinite}
+.hero svg text{display:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.mode{overflow:hidden;background:linear-gradient(160deg,#1f242c,#161a20)}
+.mode i{display:block;position:absolute;right:8px;bottom:-10px;font-style:normal;font-weight:900;font-size:44px;opacity:.07;white-space:nowrap}
+.mode.big i{font-size:96px;bottom:-26px}
+.mode.on{border:2px solid var(--acc);box-shadow:0 0 22px rgba(34,197,94,.3);background:linear-gradient(135deg,rgba(34,197,94,.28),#161a20 70%)}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pc{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 8px 14px;border-radius:20px;border:2px solid rgba(255,255,255,.07);background:radial-gradient(90% 70% at 50% 0%,color-mix(in srgb,var(--pc) 34%,transparent),transparent 75%),#181c23}
+.pc .av{width:86px;height:86px;font-size:30px;box-shadow:0 0 0 3px var(--pc),0 8px 18px rgba(0,0,0,.45)}
+.pc .nm{font-weight:800;font-size:17px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pc.on{border-color:var(--acc);box-shadow:0 0 22px rgba(34,197,94,.35)}
+.pc .ed{position:absolute;top:8px;right:8px;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;color:var(--mute);background:rgba(0,0,0,.35)}
+.pc .ord{position:absolute;top:8px;left:8px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:14px;border:2px solid var(--line)}
+.pc.on .ord{background:var(--acc);border-color:var(--acc);color:#04130a}
+.fire{display:inline-block;margin-left:3px;animation:flame .7s ease-in-out infinite alternate}
+@keyframes flame{from{transform:scale(1) rotate(-6deg)}to{transform:scale(1.22) rotate(6deg)}}
+.cb th .av{width:40px;height:40px;font-size:15px;box-shadow:0 0 0 2px var(--pc)}
+.cb th.cur{background:linear-gradient(color-mix(in srgb,var(--pc) 30%,transparent),transparent);border-bottom-color:var(--pc)}
+.cb th .p{text-shadow:0 0 14px color-mix(in srgb,var(--pc) 70%,transparent);font-size:30px}
+.cb td.cur{background:color-mix(in srgb,var(--pc) 9%,transparent)}
+.xp{background:linear-gradient(160deg,color-mix(in srgb,var(--pc) 16%,#1c2027),#161a20)}
+.xp .av{box-shadow:0 0 0 2px var(--pc)}
+.xp.cur,.xb.duo .xp.cur{border:2px solid var(--pc);animation:halo 1.6s ease-in-out infinite alternate}
+@keyframes halo{from{box-shadow:0 0 8px color-mix(in srgb,var(--pc) 35%,transparent)}to{box-shadow:0 0 26px color-mix(in srgb,var(--pc) 75%,transparent)}}
+.xp .sc{font-weight:900;font-style:italic;padding-right:4px}
+.dart.f{animation:popin .3s}
+.nb{background:linear-gradient(#282e37,#1d2128);box-shadow:0 3px 0 #0b0d10}
+.nb.ok{background:linear-gradient(135deg,#4ade80,#16a34a)}
+.banner b{font-style:italic;background:linear-gradient(#fff,#4ade80);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 8px}
+.banner.bust b{background:linear-gradient(#fff,#ef4444);-webkit-background-clip:text;background-clip:text}
+.pop .ps{display:block;text-align:center;font-weight:900;font-style:italic;padding-right:6px}
+.win h1{font-size:36px;font-weight:900;font-style:italic;text-transform:uppercase}
+.podium{display:flex;align-items:flex-end;justify-content:center;gap:8px;margin:18px 0 4px}
+.podium .st1{flex:1;max-width:130px;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
+.podium .av{width:62px;height:62px;font-size:22px;box-shadow:0 0 0 3px var(--pc)}
+.podium .first .av{width:92px;height:92px;font-size:32px;box-shadow:0 0 0 4px #f5b301,0 0 34px rgba(245,179,1,.6)}
+.podium b{font-size:14px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.podium .blk{width:100%;border-radius:12px 12px 0 0;display:grid;place-items:center;font-size:30px;font-weight:900;height:52px;background:linear-gradient(#3a404b,#1b1f26)}
+.podium .first .blk{height:92px;background:linear-gradient(#f5b301,#7a5200)}
+.podium .third .blk{height:36px;background:linear-gradient(#9a5b2f,#3b2414)}
+@media (max-height:700px){.cb th .av{width:28px;height:28px;font-size:12px}}
 </style>
 </head>
 <body>
@@ -457,6 +512,42 @@ var SFX = {
   win:function(){ beep([523,659,784,1047,1319],0.14,"triangle",0.14); },
   click:function(){ beep([1200],0.03,"square",0.03); }
 };
+/* ---------- voix (annonces enregistrées dans voice/) ---------- */
+var VBUF = {}, vSrc = null, vToken = 0;
+function voiceOn(){ return D.settings.sound && D.settings.voice!==false && location.protocol!=="file:"; }
+function vLoad(name){
+  if (!VBUF[name]) VBUF[name] = fetch("voice/"+name+".mp3").then(function(r){
+    if (!r.ok) throw new Error(r.status);
+    return r.arrayBuffer();
+  }).then(function(b){ return new Promise(function(ok, ko){ actx().decodeAudioData(b, ok, ko); }); })
+    .catch(function(){ delete VBUF[name]; return null; });
+  return VBUF[name];
+}
+function hush(){ vToken++; if (vSrc){ try { vSrc.stop(); } catch(e){} vSrc = null; } }
+function say(name, wait, after){
+  V.said = name;
+  if (!voiceOn()){ if (after) after(); return; }
+  hush(); var t = vToken;
+  try { actx(); } catch(e){}
+  vLoad(name).then(function(buf){
+    if (t!==vToken) return;
+    if (!buf){ if (after) after(); return; }
+    setTimeout(function(){
+      if (t!==vToken) return;
+      vSrc = AC.createBufferSource(); vSrc.buffer = buf; vSrc.connect(AC.destination);
+      vSrc.onended = function(){ V.spoken = name; if (t===vToken && after) after(); };
+      vSrc.start();
+    }, wait||0);
+  });
+}
+/* annonce d'un tour : le pet passe avant la voix, les musiques après */
+function announce(mode, v, bust, snd){
+  var name = bust ? "bust" : mode==="cricket" ? "m"+v : mode==="atc" ? "a"+v : "n"+v;
+  var jingle = snd ? function(){ JINGLE[snd](); } : null;
+  if (!voiceOn()){ V.said = name; if (jingle) setTimeout(jingle, 120); return; }
+  if (snd==="fart"){ fart(); say(name, 950); }
+  else say(name, 100, jingle);
+}
 function flash(color){
   var f = document.createElement("div"); f.className="flash";
   f.style.background = "radial-gradient(circle at 50% 60%, "+color+", transparent 70%)";
@@ -551,13 +642,13 @@ function gifCat(r, bust){
 }
 
 function showPop(g, id, v, bust){
-  if (D.settings.popups===false) return false;
+  if (D.settings.popups===false){ announce(g.mode, v, bust, null); return false; }
   var r = reaction(g.mode, v, bust);
   var nid = g.players[(g.players.indexOf(id)+1) % g.players.length];
   r.name = P(id).name; r.next = g.players.length>1 ? P(nid).name : null;
   r.gif = gifTake(gifCat(r, bust));
   V.pop = r;
-  setTimeout(function(){ JINGLE[r.snd](); }, 120);
+  announce(g.mode, v, bust, r.snd);
   return true;
 }
 function vPop(){
@@ -587,11 +678,21 @@ function snap(){
   D.undo.push(JSON.stringify(D.current));
   if (D.undo.length>90) D.undo.shift();
 }
+var MAX_ROUNDS = 20;
+function marksOf(s){ return CRK.reduce(function(a,n){ return a + Math.min(3, s.marks[n]); }, 0); }
+/* après la 20e manche : le plus de points, puis le plus de marques, sinon égalité */
+function timeUp(g){
+  var order = g.players.slice().sort(function(a,b){ return g.st[b].points-g.st[a].points || marksOf(g.st[b])-marksOf(g.st[a]); });
+  var a = g.st[order[0]], b = order.length>1 ? g.st[order[1]] : null;
+  g.draw = !b ? "solo" : (a.points===b.points && marksOf(a)===marksOf(b)) ? "tie" : "";
+  g.over = true; g.winner = order[0]; g.darts = []; g.locked = false;
+  finish();
+}
 function cricketDead(g, n){ return g.players.every(function(id){ return g.st[id].marks[n]>=3; }); }
 
 function throwDart(n, m){
   var g = D.current; if (!g || g.winner) return;
-  if (g.locked){ nextTurn(); g = D.current; if (g.mode==="atc") n = g.st[curId(g)].target; }
+  if (g.locked){ nextTurn(); g = D.current; if (g.winner) return; if (g.mode==="atc") n = g.st[curId(g)].target; }
   if (n===25 && m===3) m = 2;
   snap();
   var id = curId(g), s = g.st[id], k = g.stats[id], d = {n:n, m:m};
@@ -665,7 +766,7 @@ function enterTurn(v){
   else { s.score = rem; s.last = v; k.points += v; k.best = Math.max(k.best, v); V.flash = {v:v}; }
   nextTurn(false, true);
   if (showPop(g, id, v, bust)){ V.flash = null; clearTimeout(V.ft); V.ft = setTimeout(function(){ V.pop = null; render(); }, 5000); render(); }
-  else { (bust ? SFX.bust : SFX[v>=100?"tri":v>0?"hit":"fart"])(); clearTimeout(V.ft); V.ft = setTimeout(function(){ V.flash = null; render(); }, 1000); }
+  else { if (!voiceOn()) (bust ? SFX.bust : SFX[v>=100?"tri":v>0?"hit":"fart"])(); clearTimeout(V.ft); V.ft = setTimeout(function(){ V.flash = null; render(); }, 1000); }
 }
 function finishTurn(n){
   var g = D.current, id = curId(g), s = g.st[id], k = g.stats[id], v = V.pend;
@@ -696,8 +797,9 @@ function nextTurn(manual, skip){
     if (g.st[id].score!==undefined){ g.st[id].last = g.bust ? -1 : turnScore(g); tlPush(g, id, g.bust ? -1 : turnScore(g)); }
   }
   V.pop = null;
+  if (g.mode==="cricket" && g.turn===g.players.length-1 && g.round>=MAX_ROUNDS){ timeUp(g); return; }
   g.turn = (g.turn+1) % g.players.length;
-  if (g.turn===0) g.round++;
+  if (g.turn===0){ g.round++; if (g.mode==="cricket" && g.round===MAX_ROUNDS) say("last", 100); }
   g.darts = []; g.locked = false; g.bust = false;
   var nid = curId(g);
   if (g.st[nid].turnStart!==undefined) g.st[nid].turnStart = g.st[nid].score;
@@ -705,7 +807,7 @@ function nextTurn(manual, skip){
   save(); render();
 }
 function undo(){
-  clearTimeout(timer); clearTimeout(V.ft); V.pop = null;
+  clearTimeout(timer); clearTimeout(V.ft); V.pop = null; hush();
   if (!D.undo.length){ toast("Rien à annuler"); return; }
   var g = D.current;
   if (g && g.winner && g.id){ D.games = D.games.filter(function(x){ return x.id!==g.id; }); }
@@ -722,13 +824,14 @@ function finish(){
     if (g.mode!=="cricket" && g.mode!=="atc"){ tlPush(g, id, turnScore(g)); g.co = turnScore(g); }
   }
   g.end = Date.now(); V.pop = null; clearTimeout(V.ft);
-  D.games.unshift({id:g.id, mode:g.mode, date:g.end, start:g.start, players:g.players.slice(), winner:id, stats:JSON.parse(JSON.stringify(g.stats)), rounds:g.round,
+  D.games.unshift({id:g.id, mode:g.mode, date:g.end, start:g.start, players:g.players.slice(), winner:id, draw:g.draw||"", stats:JSON.parse(JSON.stringify(g.stats)), rounds:g.round,
     names: g.players.reduce(function(o,p){ o[p] = P(p).name; return o; },{}), hist: g.hist||{}, tl: g.tl||{}, co: g.co||0, dout: !!g.opts.doubleOut,
     final: g.players.reduce(function(o,p){ var s=g.st[p]; o[p] = g.mode==="cricket"?s.points:g.mode==="atc"?s.target:s.score; return o; },{})});
   if (D.games.length>300) D.games.length = 300;
   V.view = "end";
   save(); render();
   SFX.win(); confetti();
+  say(g.draw==="tie" ? "draw" : g.draw==="solo" ? "end" : "win", 900);
 }
 
 /* checkout */
@@ -753,6 +856,31 @@ function checkout(rem, left, dout){
   return null;
 }
 
+/* ---------- qui mène ? ---------- */
+var FIRE = '<span class="fire">🔥</span>';
+function leaders(g){
+  var out = {};
+  if (g.players.length<2) return out;
+  var v = g.players.map(function(id){ var s = g.st[id]; return g.mode==="cricket" ? s.points*100+marksOf(s) : g.mode==="atc" ? s.target : -s.score; });
+  var max = Math.max.apply(null, v);
+  if (max===Math.min.apply(null, v)) return out;
+  g.players.forEach(function(id,i){ if (v[i]===max) out[id] = true; });
+  return out;
+}
+/* classement général : parties à plusieurs, victoires puis taux de victoire */
+function ranking(){
+  var games = D.games.filter(function(g){ return g.players.length>1; });
+  var rows = D.players.map(function(p){ var a = aggregate(p.id, games); return {p:p, won:a.won, played:a.played, rate:a.played?a.won/a.played:0}; })
+    .filter(function(r){ return r.played; }).sort(function(a,b){ return b.won-a.won || b.rate-a.rate; });
+  var top = rows[0];
+  if (top && top.won){
+    var first = rows.filter(function(r){ return r.won===top.won && r.rate===top.rate; });
+    if (first.length<rows.length || rows.length===1) first.forEach(function(r){ r.fire = true; });
+  }
+  return rows;
+}
+function champs(){ var o = {}; ranking().forEach(function(r){ if (r.fire) o[r.p.id] = true; }); return o; }
+
 /* ---------- vues ---------- */
 var LOGO = '<svg viewBox="0 0 100 100"><rect width="100" height="100" rx="24" fill="#191c22"/>'+
  '<circle cx="50" cy="50" r="36" fill="none" stroke="#f2f4f7" stroke-width="5"/>'+
@@ -760,7 +888,7 @@ var LOGO = '<svg viewBox="0 0 100 100"><rect width="100" height="100" rx="24" fi
  '<circle cx="50" cy="50" r="10" fill="#ef4444"/></svg>';
 
 function vHome(){
-  var h = '<div class="logo">'+LOGO+'<h1>Dave Darts</h1></div>';
+  var h = '<div class="hero">'+boardSvg({"20:3":1,"25:2":1})+'<h1>Dave<br>Darts</h1><p>À toi de jouer</p></div>';
   if (D.current && !D.current.winner){
     var g = D.current;
     h += '<div class="sec">Partie en cours</div><button class="card row" style="width:100%;text-align:left" data-a="resume">'+
@@ -779,12 +907,13 @@ function vHome(){
   h += '<div class="sec row"><span class="grow">Joueurs</span><span style="letter-spacing:.05em">'+D.last.sel.length+' sélectionné'+(D.last.sel.length>1?"s":"")+'</span></div>';
   h += '<div class="seg top0"><button data-a="solo" data-v="1" class="'+(solo?"on":"")+'">Solo</button><button data-a="solo" data-v="0" class="'+(solo?"":"on")+'">Multi</button></div>';
   if (!D.players.length) h += '<div class="card empty">Aucun joueur. Ajoute-toi en premier.</div>';
-  h += '<div class="plist">';
+  var best = champs();
+  h += '<div class="pgrid">';
   D.players.forEach(function(p){
     var i = D.last.sel.indexOf(p.id);
-    h += '<div class="pl'+(i>=0?" on":"")+'" data-a="pick" data-v="'+p.id+'">'+av(p)+'<span class="nm">'+esc(p.name)+'</span><button class="ed" data-a="editp" data-v="'+p.id+'" aria-label="Modifier">✎</button><span class="ord">'+(i>=0?(solo?"✓":i+1):"")+'</span></div>';
+    h += '<div class="pc'+(i>=0?" on":"")+'" style="--pc:'+p.color+'" data-a="pick" data-v="'+p.id+'">'+av(p)+'<span class="nm">'+esc(p.name)+(best[p.id]?FIRE:"")+'</span><button class="ed" data-a="editp" data-v="'+p.id+'" aria-label="Modifier">✎</button><span class="ord">'+(i>=0?(solo?"✓":i+1):"")+'</span></div>';
   });
-  h += '<button class="btn ghost" data-a="newp">＋ Ajouter un joueur</button></div>';
+  h += '</div><button class="btn ghost" style="margin-top:10px" data-a="newp">＋ Ajouter un joueur</button>';
   h += '<div class="spacer"></div>';
   var lbl = solo ? "Lancer en solo" : D.last.sel.length>1 ? "Lancer la partie · "+D.last.sel.length+" joueurs" : "Lancer la partie";
   h += '<div class="startbar"><div><button class="btn main" data-a="start"'+(D.last.sel.length?"":" disabled")+'>'+lbl+'</button></div></div>';
@@ -868,16 +997,16 @@ function multRow(g, noTriple){
   }).join("")+'</div>';
 }
 function gameHead(g){
-  return '<div class="ghead"><button class="ib" data-a="quit" aria-label="Menu">✕</button><div class="t"><b>'+MODES[g.mode].name+'</b><span>Manche '+g.round+'</span></div><button class="ib" data-a="sound" aria-label="Son">'+(D.settings.sound?"♪":"<s>♪</s>")+'</button></div>';
+  return '<div class="ghead"><button class="ib" data-a="quit" aria-label="Menu">✕</button><div class="t"><b>'+MODES[g.mode].name+'</b><span>Manche '+g.round+(g.mode==="cricket"?' / '+MAX_ROUNDS:'')+'</span></div><button class="ib" data-a="sound" aria-label="Son">'+(D.settings.sound?"♪":"<s>♪</s>")+'</button></div>';
 }
 
 function vCricket(g){
-  var cid = curId(g);
+  var cid = curId(g), lead = leaders(g);
   var h = gameHead(g);
-  h += '<div class="cb"><div class="cb-scroll"><table><thead><tr><th class="num"></th>';
+  h += '<div class="cb" style="--pc:'+P(cid).color+'"><div class="cb-scroll"><table><thead><tr><th class="num"></th>';
   g.players.forEach(function(id){
     var p = P(id);
-    h += '<th class="'+(id===cid?"cur":"")+'"><div class="ph">'+av(p,"sm")+'<span class="n">'+esc(p.name)+'</span><span class="p">'+g.st[id].points+'</span></div></th>';
+    h += '<th class="'+(id===cid?"cur":"")+'" style="--pc:'+p.color+'"><div class="ph">'+av(p,"sm")+'<span class="n">'+esc(p.name)+(lead[id]?FIRE:"")+'</span><span class="p" data-roll="'+g.id+id+'">'+g.st[id].points+'</span></div></th>';
   });
   h += '</tr></thead><tbody>';
   CRK.forEach(function(n){
@@ -900,7 +1029,7 @@ function vCricket(g){
 
 function vX01(g){
   var cid = curId(g), turnMode = D.settings.input!=="dart", duo = g.players.length===2;
-  var h = gameHead(g) + '<div class="xb'+(duo?" duo":"")+'">';
+  var h = gameHead(g) + '<div class="xb'+(duo?" duo":"")+'">', lead = leaders(g);
   var order = duo ? g.players : g.players.slice(g.turn).concat(g.players.slice(0,g.turn));
   order.forEach(function(id){
     var p = P(id), s = g.st[id], k = g.stats[id];
@@ -911,8 +1040,8 @@ function vX01(g){
       var c = checkout(s.score, 3-g.darts.length, g.opts.doubleOut);
       if (c) co = '<div class="co">'+c.map(function(d){ return '<em>'+dartLabel(d)+'</em>'; }).join("")+'</div>';
     }
-    if (duo) h += '<div class="xp'+(cur?" cur":"")+'"><div class="nm row" style="justify-content:center;gap:8px">'+av(p)+'<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(p.name)+'</span></div><div class="sc">'+s.score+'</div><div class="xstats"><span>Moy. <b>'+avg+'</b></span><span>Dernier <b>'+last+'</b></span></div>'+co+'</div>';
-    else h += '<div class="xp'+(cur?" cur":"")+'">'+av(p)+'<div class="nm">'+esc(p.name)+'<small>Moy. '+avg+' · Dernier '+last+'</small>'+co+'</div><div class="sc">'+s.score+'</div></div>';
+    if (duo) h += '<div class="xp'+(cur?" cur":"")+'" style="--pc:'+p.color+'"><div class="nm row" style="justify-content:center;gap:8px">'+av(p)+'<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(p.name)+'</span>'+(lead[id]?FIRE:"")+'</div><div class="sc" data-roll="'+g.id+id+'">'+s.score+'</div><div class="xstats"><span>Moy. <b>'+avg+'</b></span><span>Dernier <b>'+last+'</b></span></div>'+co+'</div>';
+    else h += '<div class="xp'+(cur?" cur":"")+'" style="--pc:'+p.color+'">'+av(p)+'<div class="nm">'+esc(p.name)+(lead[id]?FIRE:"")+'<small>Moy. '+avg+' · Dernier '+last+'</small>'+co+'</div><div class="sc" data-roll="'+g.id+id+'">'+s.score+'</div></div>';
   });
   h += '</div>';
   h += '<div class="seg"><button data-a="inmode" data-v="turn" class="'+(turnMode?"on":"")+'">Par tour</button><button data-a="inmode" data-v="dart" class="'+(turnMode?"":"on")+'"'+(g.darts.length?" disabled":"")+'>Par fléchette</button></div>';
@@ -937,10 +1066,11 @@ function vAtc(g){
   var cid = curId(g), s = g.st[cid];
   var h = gameHead(g);
   if (g.players.length>1){
+    var lead = leaders(g);
     h += '<div class="chips">';
     g.players.forEach(function(id){
       var p = P(id), t = g.st[id].target;
-      h += '<div class="row" style="flex:none;padding:6px 10px 6px 6px;border-radius:30px;background:var(--panel);border:2px solid '+(id===cid?"var(--acc)":"transparent")+'">'+av(p,"sm")+'<b class="disp" style="font-size:14px">'+(t===25?"B":t)+'</b></div>';
+      h += '<div class="row" style="flex:none;padding:6px 10px 6px 6px;border-radius:30px;background:var(--panel);border:2px solid '+(id===cid?"var(--acc)":"transparent")+'">'+av(p,"sm")+'<b class="disp" style="font-size:14px">'+(t===25?"B":t)+'</b>'+(lead[id]?FIRE:"")+'</div>';
     });
     h += '</div>';
   }
@@ -978,8 +1108,8 @@ function vGame(){
 
 function vEnd(){
   var g = D.current, w = P(g.winner), k = g.stats[g.winner];
-  var h = '<div class="win"><div class="crown">🏆</div>'+av(w,"lg")+'<h1>'+esc(w.name)+'</h1><p>'+MODES[g.mode].name+' · gagné en '+g.round+' manche'+(g.round>1?"s":"")+'</p></div>';
-  h += '<div class="sgrid">'+statBoxes(g.mode, k)+'</div>';
+  var title = g.draw==="tie" ? "Égalité !" : g.draw==="solo" ? "Terminé" : esc(w.name);
+  var sub = MODES[g.mode].name+' · '+(g.over ? "limite des "+MAX_ROUNDS+" manches" : 'gagné en '+g.round+' manche'+(g.round>1?"s":""));
   var ranked = g.players.slice().sort(function(a,b){
     if (a===g.winner) return -1; if (b===g.winner) return 1;
     var sa=g.st[a], sb=g.st[b];
@@ -987,6 +1117,17 @@ function vEnd(){
     if (g.mode==="atc") return sb.target-sa.target;
     return sa.score-sb.score;
   });
+  var h = '<div class="win"><div class="crown">'+(g.draw?"🤝":"🏆")+'</div>';
+  if (g.players.length<2) h += av(w,"lg");
+  h += '<h1>'+title+'</h1><p>'+sub+'</p></div>';
+  if (g.players.length>1){
+    var tied = g.draw==="tie";
+    h += '<div class="podium">'+[1,0,2].filter(function(i){ return ranked[i]; }).map(function(i){
+      var p = P(ranked[i]), pos = tied && i<2 ? 1 : i+1;
+      return '<div class="st1 '+(pos===1?"first":pos===3?"third":"second")+'" style="--pc:'+p.color+'">'+av(p)+'<b>'+esc(p.name)+(pos===1?FIRE:"")+'</b><div class="blk">'+pos+'</div></div>';
+    }).join("")+'</div>';
+  }
+  h += '<div class="sgrid">'+statBoxes(g.mode, k)+'</div>';
   if (g.players.length>1){
     h += '<div class="rank">';
     ranked.forEach(function(id,i){
@@ -1020,7 +1161,7 @@ function aggregate(pid, games){
            xd:0, xp:0, best:0, n180:0, n140:0, n100:0, n60:0, co:0, cd:0, cm:0, cbest:0, atcBest:0, recorded:0};
   games.forEach(function(g){
     if (g.players.indexOf(pid)<0) return;
-    a.played++; if (g.winner===pid) a.won++;
+    a.played++; if (g.winner===pid && !g.draw) a.won++;
     var k = g.stats[pid] || {};
     if (g.mode==="cricket"){ a.cd += k.darts||0; a.cm += k.marks||0; a.cbest = Math.max(a.cbest, k.best||0); }
     else if (g.mode==="atc"){ if (g.winner===pid && k.darts && (!a.atcBest || k.darts<a.atcBest)) a.atcBest = k.darts; }
@@ -1062,7 +1203,12 @@ function vStats(){
   h += '<div class="chips">'+D.players.map(function(p){
     return '<button class="row" data-a="sp" data-v="'+p.id+'" style="flex:none;padding:5px 12px 5px 5px;border-radius:30px;background:var(--panel);border:2px solid '+(p.id===V.sp?"var(--acc)":"transparent")+'">'+av(p,"sm")+'<b style="font-size:14px">'+esc(p.name)+'</b></button>';
   }).join("")+'</div>';
-  var p = P(V.sp), a = aggregate(p.id, D.games);
+  var p = P(V.sp), a = aggregate(p.id, D.games), rows = ranking();
+  if (rows.length){
+    h += '<div class="sec">Classement</div><div class="rank" style="margin:0 0 14px">'+rows.map(function(r,i){
+      return '<div class="rk"><span class="pos">'+(i+1)+'</span>'+av(r.p,"sm")+'<span class="nm">'+esc(r.p.name)+(r.fire?FIRE:"")+'</span><span class="st">'+r.won+' victoire'+(r.won>1?"s":"")+'<br>'+pct(r.won,r.played)+'</span></div>';
+    }).join("")+'</div>';
+  }
   h += '<div class="card" style="margin-top:8px"><div class="row">'+av(p)+'<div class="grow"><b style="font-size:19px">'+esc(p.name)+'</b><div class="mute">'+a.played+' partie'+(a.played>1?"s":"")+' · '+a.won+' victoire'+(a.won>1?"s":"")+'</div></div><button class="ed ib" data-a="editp" data-v="'+p.id+'">✎</button></div>'+
        '<div class="sgrid">'+sb(pct(a.won,a.played),"Victoires")+sb(pct(a.recorded-a.misses,a.recorded),"Précision")+sb(a.recorded,"Fléchettes")+'</div></div>';
   h += '<div class="sec">Zones touchées</div><div class="card">'+heatBlock(a)+
@@ -1075,6 +1221,7 @@ function vStats(){
   if (a.atcBest) h += '<div class="sec">Horloge</div><div class="card"><div class="sgrid" style="margin-top:0">'+sb(a.atcBest,"Record (darts)")+'</div></div>';
   h += '<div class="sec">Réglages</div><div class="card" style="padding:0">'+
        '<div class="opt" data-a="sound"><div><b>Sons</b><small>Bips, musiques et bruit de pet</small></div><div class="sw'+(D.settings.sound?" on":"")+'"></div></div>'+
+       '<div class="opt" data-a="voice" style="border-top:1px solid var(--line)"><div><b>Annonce des scores</b><small>Voix féminine à la fin de chaque tour</small></div><div class="sw'+(D.settings.voice!==false?" on":"")+'"></div></div>'+
        '<div class="opt" data-a="popups" style="border-top:1px solid var(--line)"><div><b>Pop-ups entre les tours</b><small>Emoji, phrase et musique pendant 5 s</small></div><div class="sw'+(D.settings.popups!==false?" on":"")+'"></div></div>'+
        (GIPHY_KEY ? '<div class="opt" data-a="gifs" style="border-top:1px solid var(--line)"><div><b>GIFs dans les pop-ups</b><small>Messi, Mbappé, ratés… (internet requis)</small></div><div class="sw'+(D.settings.gifs!==false?" on":"")+'"></div></div>' : '')+'</div>';
   return h + '<div class="spacer" style="height:90px"></div>' + tabs("stats");
@@ -1088,7 +1235,7 @@ function vHist(){
     if (dl!==day){ day = dl; h += '<div class="sec">'+dl+'</div>'; }
     var w = PG(g, g.winner);
     var others = g.players.filter(function(x){ return x!==g.winner; }).map(function(x){ return esc(PG(g,x).name); }).join(", ");
-    h += '<button class="hist" style="margin-bottom:6px" data-a="game" data-v="'+g.id+'"><span class="md">'+MODES[g.mode].name+'</span>'+av(w,"sm")+'<div class="grow"><b>'+esc(w.name)+'</b> <span class="mute">'+(g.players.length>1?"gagne":"termine")+'</span><div class="mute" style="font-size:13px">'+(others?"contre "+others+" · ":"Solo · ")+dt.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})+'</div></div><span class="mute">›</span></button>';
+    h += '<button class="hist" style="margin-bottom:6px" data-a="game" data-v="'+g.id+'"><span class="md">'+MODES[g.mode].name+'</span>'+av(w,"sm")+'<div class="grow"><b>'+esc(w.name)+'</b> <span class="mute">'+(g.draw==="tie"?"à égalité":g.players.length>1?"gagne":"termine")+'</span><div class="mute" style="font-size:13px">'+(others?"contre "+others+" · ":"Solo · ")+dt.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})+'</div></div><span class="mute">›</span></button>';
   });
   h += '<button class="btn ghost" style="margin-top:12px" data-a="clearhist">Effacer tout l\'historique</button>';
   return h + '<div class="spacer" style="height:90px"></div>' + tabs("hist");
@@ -1111,7 +1258,7 @@ function vGameSheet(){
     if (g.mode==="cricket") st = fin+' pts<br>'+(k.darts?(k.marks/k.darts*3).toFixed(2):"0")+' marques/tour';
     else if (g.mode==="atc") st = (fin===25?"Bull":"Cible "+fin)+'<br>'+(k.darts||0)+' darts';
     else st = (id===g.winner?"Fini":"Reste "+fin)+'<br>moy. '+(k.darts?(k.points/k.darts*3).toFixed(1):"0");
-    h += '<button class="rk" style="width:100%;border:2px solid '+(id===V.gp?"var(--acc)":"transparent")+'" data-a="gp" data-v="'+id+'"><span class="pos">'+(i===0?"🏆":i+1)+'</span>'+av(p,"sm")+'<span class="nm">'+esc(p.name)+'</span><span class="st">'+st+'</span></button>';
+    h += '<button class="rk" style="width:100%;border:2px solid '+(id===V.gp?"var(--acc)":"transparent")+'" data-a="gp" data-v="'+id+'"><span class="pos">'+(i===0?(g.draw?"🤝":"🏆"):i+1)+'</span>'+av(p,"sm")+'<span class="nm">'+esc(p.name)+'</span><span class="st">'+st+'</span></button>';
   });
   h += '</div>';
   var a = aggregate(V.gp, [g]), k = g.stats[V.gp]||{};
@@ -1152,7 +1299,25 @@ function vSheet(){
 
 function render(){
   var h = V.view==="game" ? vGame() : V.view==="end" ? vEnd() : V.view==="stats" ? vStats() : V.view==="hist" ? vHist() : vHome();
-  $("#app").innerHTML = h + vSheet();
+  var app = $("#app");
+  app.classList.toggle("enter", V.view!==V.shown); V.shown = V.view;
+  app.innerHTML = h + vSheet();
+  roll();
+}
+var ROLL = {};
+function roll(){
+  Array.prototype.forEach.call(document.querySelectorAll("[data-roll]"), function(el){
+    var key = el.dataset.roll, to = +el.textContent, from = ROLL[key];
+    ROLL[key] = to;
+    if (from===undefined || from===to) return;
+    var t0 = performance.now();
+    el.textContent = from;
+    (function step(now){
+      var t = Math.min(1, ((now||t0)-t0)/500);
+      el.textContent = Math.round(from+(to-from)*(1-Math.pow(1-t,3)));
+      if (t<1 && el.isConnected) requestAnimationFrame(step);
+    })(t0);
+  });
 }
 
 /* ---------- photo ---------- */
@@ -1263,7 +1428,8 @@ document.addEventListener("click", function(ev){
       clearTimeout(V.ft);
       if (D.current && D.current.locked) nextTurn(); else { V.pop = null; render(); }
       break;
-    case "sound": D.settings.sound = !D.settings.sound; save(); render(); break;
+    case "sound": D.settings.sound = !D.settings.sound; if (!D.settings.sound) hush(); save(); render(); break;
+    case "voice": D.settings.voice = D.settings.voice===false; save(); if (D.settings.voice) say("n180"); else hush(); render(); break;
     case "clearhist": if (confirm("Effacer tout l'historique et les stats ?")){ D.games = []; save(); render(); } break;
   }
 });
@@ -1277,7 +1443,7 @@ if (D.current && D.current.locked && !D.current.winner) armNext();
 if (D.current && !D.current.winner) gifWarm();
 render();
 if ("serviceWorker" in navigator && location.protocol!=="file:") navigator.serviceWorker.register("sw.js").catch(function(){});
-window.__DD = {D:function(){return D;}, fartReady:function(){ return FART_BUF ? FART_BUF.duration : 0; }};
+window.__DD = {D:function(){return D;}, voice:function(){ return {said:V.said||null, spoken:V.spoken||null}; }, fartReady:function(){ return FART_BUF ? FART_BUF.duration : 0; }};
 })();
 </script>
 </body>
