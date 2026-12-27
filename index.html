@@ -334,12 +334,65 @@ button:active{transform:scale(.97)}
 .podium .first .blk{height:92px;background:linear-gradient(#f5b301,#7a5200)}
 .podium .third .blk{height:36px;background:linear-gradient(#9a5b2f,#3b2414)}
 @media (max-height:700px){.cb th .av{width:28px;height:28px;font-size:12px}}
+/* ---------- ajouts : tournoi, trophées, entrée, grand écran ---------- */
+.gl,.gr{display:contents}
+.mch{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:var(--r);background:var(--panel);margin-bottom:6px;border:2px solid transparent}
+.mch.next{border-color:var(--acc)}
+.mch div.s{flex:1;display:flex;align-items:center;gap:8px;min-width:0;font-weight:700;font-size:14px}
+.mch div.s span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mch div.s.r{flex-direction:row-reverse;text-align:right}
+.mch div.s.lost{opacity:.35}
+.mch em{font-style:normal;font-weight:900;color:var(--mute);font-size:12px}
+.troph{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.troph div{background:var(--bg2);border-radius:12px;padding:10px 4px;text-align:center;opacity:.35}
+.troph div.on{opacity:1;box-shadow:inset 0 0 0 1px var(--yellow)}
+.troph i{display:block;font-style:normal;font-size:28px}
+.troph b{display:block;font-size:12px}
+.troph span{display:block;font-size:10px;color:var(--mute);line-height:1.25;margin-top:2px}
+.news{margin-top:14px;border:1px solid var(--yellow)!important;text-align:center;font-weight:700;line-height:1.7}
+.mus{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.mus button{padding:8px 12px;border-radius:20px;background:var(--panel);font-weight:700;font-size:13px;border:2px solid transparent}
+.mus button.on{border-color:var(--acc)}
+.walk{position:fixed;inset:0;z-index:48;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:20px;background:radial-gradient(70% 50% at 50% 45%,color-mix(in srgb,var(--pc) 55%,#000),#07080a 75%)}
+.walk .av{width:200px;height:200px;font-size:64px;box-shadow:0 0 0 6px var(--pc),0 0 80px var(--pc);animation:popin .6s cubic-bezier(.2,1.5,.4,1)}
+.walk h2{font-size:46px;font-weight:900;font-style:italic;text-transform:uppercase;animation:rise .5s .2s backwards}
+.walk small{color:var(--mute);letter-spacing:.2em;text-transform:uppercase;font-weight:700}
+.big-hit{height:84px!important;width:100%;font-size:26px!important}
+@media (min-width:760px){
+  #app{max-width:900px}
+  .modes{grid-template-columns:repeat(4,1fr)}
+  .pgrid{grid-template-columns:repeat(4,1fr)}
+  .tabs>div,.startbar>div{max-width:872px}
+}
+@media (min-width:900px) and (orientation:landscape){
+  #app.playing{max-width:1500px;padding-left:28px;padding-right:28px}
+  #app.playing .game{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:28px}
+  #app.playing .ghead{grid-column:1/-1}
+  #app.playing .gl{display:flex;flex-direction:column;justify-content:center;gap:12px;min-width:0}
+  #app.playing .gr{display:flex;flex-direction:column;justify-content:center;min-width:0}
+  #app.playing .pad{margin-top:0}
+  .ghead .t b{font-size:28px}.ghead .t span{font-size:18px}
+  .cb td{height:7.6vh}.cb td.num{font-size:4vh}
+  .cb .ph .n{font-size:22px;max-width:220px}.cb th .p{font-size:6.5vh}
+  .cb th .av{width:7vh;height:7vh;font-size:22px}
+  .mk{width:6vh;height:6vh}
+  .xb.duo .xp .sc{font-size:18vh}
+  .xb.duo .xp .av{width:11vh;height:11vh;font-size:30px}
+  .xb .nm{font-size:26px!important}.xp .sc{font-size:7vh}.xp.cur .sc{font-size:11vh}
+  .xstats{font-size:20px}.co{font-size:20px}
+  .atc-target b{font-size:26vh!important}
+  .kl .nm{font-size:24px}.kl .no{font-size:7vh}
+  .turn .who{font-size:22px}.dart{width:86px;height:52px;font-size:22px}
+  .banner b{font-size:110px}
+}
 </style>
 </head>
 <body>
 <div id="app"></div>
 <canvas id="confetti"></canvas>
 <input type="file" id="photo" accept="image/*" hidden>
+<input type="file" id="song" accept="audio/*" hidden>
+<input type="file" id="restore" accept=".json,application/json" hidden>
 <script>
 (function(){
 "use strict";
@@ -354,7 +407,10 @@ var MODES = {
   countup:{name:"Count-Up", sub:"8 manches, max de points", ic:"+"},
   shanghai:{name:"Shanghai", sub:"Un chiffre par manche", ic:"7"},
   halve:{name:"Moitié", sub:"Rate, et ton score fond", ic:"½"},
-  killer:{name:"Killer", sub:"Élimine les autres", ic:"☠"}
+  killer:{name:"Killer", sub:"Élimine les autres", ic:"☠"},
+  t_dbl:{name:"Doubles", sub:"10 cibles, vise le double", ic:"×2"},
+  t_tri:{name:"Triples", sub:"10 cibles, vise le triple", ic:"×3"},
+  t_bull:{name:"Bulle", sub:"10 manches au centre", ic:"◎"}
 };
 var RULES = {
   cricket:"Touche 3 fois les 20, 19, 18, 17, 16, 15 et la bulle (double = 2, triple = 3). Un chiffre ouvert chez toi rapporte des points tant qu'un adversaire ne l'a pas fermé. Il faut tout fermer avec au moins autant de points que les autres. 20 manches maximum.",
@@ -365,9 +421,19 @@ var RULES = {
   countup:"8 manches de 3 fléchettes. Tout ce que tu touches s'additionne. Le plus gros total gagne. Idéal pour s'échauffer.",
   shanghai:"Manche 1 on vise le 1, manche 2 le 2… jusqu'à 7. Seul le chiffre de la manche compte. Simple + double + triple dans le même tour = SHANGHAI, victoire immédiate.",
   halve:"Tu pars avec 40 points. Cibles dans l'ordre : 20, 19, un double, 18, 17, un triple, 16, 15, bulle. Si tes 3 fléchettes ratent la cible, ton score est divisé par deux.",
-  killer:"Chacun reçoit un numéro. Touche le tien 3 fois (double = 2, triple = 3) pour devenir killer. Ensuite, vise les numéros des autres pour leur retirer leurs 3 vies. Le dernier debout gagne. 2 joueurs minimum."
+  killer:"Chacun reçoit un numéro. Touche le tien 3 fois (double = 2, triple = 3) pour devenir killer. Ensuite, vise les numéros des autres pour leur retirer leurs 3 vies. Le dernier debout gagne. 2 joueurs minimum.",
+  t_dbl:"Entraînement : 10 manches, un double à viser par manche (20, 16, 8, 4, 10, 12, 18, 2, 6, bulle). 1 point par double touché. Bats ton record.",
+  t_tri:"Entraînement : 10 manches, un triple à viser par manche, du 20 au 11. 1 point par triple touché. Bats ton record.",
+  t_bull:"Entraînement : 10 manches sur la bulle. 25 = 1 point, Bull 50 = 2 points. Bats ton record."
 };
-var LIMIT = {cricket:20, cut:20, countup:8, shanghai:7, halve:9};
+var LIMIT = {cricket:20, cut:20, countup:8, shanghai:7, halve:9, t_dbl:10, t_tri:10, t_bull:10};
+var TRAIN = {t_dbl:[20,16,8,4,10,12,18,2,6,25], t_tri:[20,19,18,17,16,15,14,13,12,11], t_bull:[25,25,25,25,25,25,25,25,25,25]};
+function isTrain(m){ return !!TRAIN[m]; }
+function trainVal(mode, round, n, m){
+  var t = TRAIN[mode][round-1];
+  if (n!==t) return 0;
+  return mode==="t_dbl" ? (m===2?1:0) : mode==="t_tri" ? (m===3?1:0) : m;
+}
 var HALVE = [20,19,"D",18,17,"T",16,15,25];
 function isCrk(m){ return m==="cricket" || m==="cut"; }
 function isX01(m){ return m==="501" || m==="301"; }
@@ -399,10 +465,28 @@ var timer = null;
 function $(s){ return document.querySelector(s); }
 function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
 function uid(){ return Math.random().toString(36).slice(2,9) + Date.now().toString(36).slice(-4); }
-function P(id){ for (var i=0;i<D.players.length;i++) if (D.players[i].id===id) return D.players[i]; return {id:id,name:"?",color:"#555"}; }
-function initials(n){ return (n||"?").trim().split(/\s+/).map(function(w){return w[0];}).join("").slice(0,2).toUpperCase(); }
+var BOTS = [
+  {id:"bot:1", name:"Robot facile", color:"#8b97a8", level:1, sigma:40},
+  {id:"bot:2", name:"Robot moyen", color:"#ff7a2b", level:2, sigma:23},
+  {id:"bot:3", name:"Robot pro", color:"#ff3b5c", level:3, sigma:11}
+];
+function botOf(id){ for (var i=0;i<BOTS.length;i++) if (BOTS[i].id===id) return BOTS[i]; return null; }
+function isTeam(id){ return String(id).indexOf("T:")===0; }
+function members(id){ return isTeam(id) ? id.slice(2).split("|") : [id]; }
+function P(id){
+  if (botOf(id)) return botOf(id);
+  if (isTeam(id)){
+    var ms = members(id).map(P);
+    return {id:id, name:ms.map(function(p){ return p.name; }).join(" & "), color:ms[0].color, team:true};
+  }
+  for (var i=0;i<D.players.length;i++) if (D.players[i].id===id) return D.players[i];
+  return {id:id,name:"?",color:"#555"};
+}
+function known(id){ return !!botOf(id) || D.players.some(function(p){ return p.id===id; }); }
+function initials(n){ return (n||"?").replace(/ & /g," ").trim().split(/\s+/).map(function(w){return w[0];}).join("").slice(0,2).toUpperCase(); }
 function av(p, cls){
   cls = cls || "";
+  if (p.level) return '<div class="av '+cls+'" style="background:linear-gradient(135deg,'+p.color+',#1b1734)">🤖</div>';
   if (p.photo) return '<div class="av '+cls+'" style="background-image:url('+p.photo+')"></div>';
   return '<div class="av '+cls+'" style="background:linear-gradient(135deg,'+p.color+',#1b1734)">'+esc(initials(p.name))+'</div>';
 }
@@ -710,6 +794,7 @@ function throwVariant(g, id, n, m, ev){
   if (g.mode==="countup") pts = n>0 ? n*m : 0;
   else if (g.mode==="shanghai") pts = n===g.round ? n*m : 0;
   else if (g.mode==="halve") pts = halveHit(HALVE[g.round-1], n, m) ? n*m : 0;
+  else if (isTrain(g.mode)) pts = trainVal(g.mode, g.round, n, m);
   if (g.mode!=="killer"){
     s.points += pts; k.points += pts; if (pts>0) k.hits++;
     if (g.mode==="shanghai"){
@@ -736,6 +821,10 @@ function turnInfo(g){
   if (m==="atc") return {tier:"atc", tv:v, label:v+"/3", clip:"a"+v};
   if (isX01(m)) return g.bust ? {bust:true, label:"BUST", clip:"bust"} : {tier:"x01", tv:v, label:String(v), clip:"n"+v};
   if (m==="countup") return {tier:"x01", tv:v, label:String(v), clip:"n"+v};
+  if (isTrain(m)){
+    var got = g.darts.filter(function(d){ return trainVal(m, g.round, d.n, d.m)>0; }).length;
+    return {tier:"atc", tv:got, label:got+"/3", clip:"a"+got};
+  }
   var hits = g.darts.filter(function(d){
     if (m==="shanghai") return d.n===g.round;
     if (m==="halve") return halveHit(HALVE[g.round-1], d.n, d.m);
@@ -808,7 +897,7 @@ function cricketDead(g, n){ return g.players.every(function(id){ return g.st[id]
 
 function throwDart(n, m){
   var g = D.current; if (!g || g.winner) return;
-  if (g.locked){ nextTurn(); g = D.current; if (g.winner) return; if (g.mode==="atc") n = g.st[curId(g)].target; else if (n>0 && g.mode==="shanghai") n = g.round; else if (n>0 && g.mode==="halve" && typeof HALVE[g.round-1]==="number") n = HALVE[g.round-1]; }
+  if (g.locked){ nextTurn(); g = D.current; if (g.winner) return; if (g.mode==="atc") n = g.st[curId(g)].target; else if (n>0 && isTrain(g.mode)) n = TRAIN[g.mode][g.round-1]; else if (n>0 && g.mode==="shanghai") n = g.round; else if (n>0 && g.mode==="halve" && typeof HALVE[g.round-1]==="number") n = HALVE[g.round-1]; }
   if (n===25 && m===3) m = 2;
   snap();
   var id = curId(g), s = g.st[id], k = g.stats[id], d = {n:n, m:m};
@@ -916,6 +1005,7 @@ function turnScore(g){
   if (g.mode==="shanghai") return g.darts.reduce(function(a,d){ return a + (d.n===g.round ? d.n*d.m : 0); },0);
   if (g.mode==="halve") return g.darts.reduce(function(a,d){ return a + (halveHit(HALVE[g.round-1], d.n, d.m) ? d.n*d.m : 0); },0);
   if (g.mode==="killer") return g.darts.filter(function(d){ return d.n>0; }).length;
+  if (isTrain(g.mode)) return g.darts.reduce(function(a,d){ return a + trainVal(g.mode, g.round, d.n, d.m); },0);
   if (g.bust) return 0;
   return g.darts.reduce(function(a,d){ return a + (d.n>0 ? d.n*d.m : 0); },0);
 }
@@ -951,7 +1041,8 @@ function undo(){
   var g = D.current;
   if (g && g.winner && g.id){ D.games = D.games.filter(function(x){ return x.id!==g.id; }); }
   D.current = JSON.parse(D.undo.pop());
-  V.view = "game"; V.mult = 1;
+  while (botOf(curId(D.current)) && D.undo.length && D.current.players.some(function(p){ return !botOf(p); })) D.current = JSON.parse(D.undo.pop());
+  walkStop(); V.view = "game"; V.mult = 1;
   if (D.current.locked) armNext();
   SFX.click(); save(); render();
 }
@@ -963,11 +1054,24 @@ function finish(){
     if (isX01(g.mode)){ tlPush(g, id, turnScore(g)); g.co = turnScore(g); }
   }
   g.end = Date.now(); V.pop = null; clearTimeout(V.ft);
+  var humans = [];
+  g.players.forEach(function(p){ members(p).forEach(function(m){ if (!botOf(m)) humans.push(m); }); });
+  var had = humans.map(trophyIds), news = [];
+  if (isTrain(g.mode)) g.players.forEach(function(p){
+    var old = record(g.mode, p), now = g.stats[p].points;
+    if (!botOf(p) && now>0 && (old===null || now>old)) news.push("⭐ Nouveau record pour "+P(p).name+" : "+now);
+  });
   D.games.unshift({id:g.id, mode:g.mode, date:g.end, start:g.start, players:g.players.slice(), winner:id, draw:g.draw||"", stats:JSON.parse(JSON.stringify(g.stats)), rounds:g.round,
     names: g.players.reduce(function(o,p){ o[p] = P(p).name; return o; },{}), hist: g.hist||{}, tl: g.tl||{}, co: g.co||0, dout: !!g.opts.doubleOut,
     order: ranked(g), sum: g.players.reduce(function(o,p){ o[p] = summary(g,p); return o; },{})});
   if (D.games.length>300) D.games.length = 300;
+  humans.forEach(function(p, i){
+    trophyIds(p).forEach(function(t){ if (had[i].indexOf(t)<0){ var tr = TROPHIES.filter(function(x){ return x.id===t; })[0]; news.push(tr.e+" "+P(p).name+" débloque « "+tr.n+" »"); } });
+  });
+  g.newT = news;
   V.view = "end";
+  var champ = members(g.winner)[0], gid = g.id;
+  if (g.draw!=="tie" && P(champ).music) setTimeout(function(){ if (V.view==="end" && D.current && D.current.id===gid) walkPlay(P(champ)); }, 2800);
   save(); render();
   SFX.win(); confetti();
   hush();
@@ -1040,6 +1144,11 @@ function vHome(){
     h += '<button class="mode'+(m==="cricket"?" big":"")+on+'" data-a="mode" data-v="'+m+'">'+(m==="cricket"?'<span class="tag">Favori</span>':'')+'<b>'+MODES[m].name+'</b><span>'+MODES[m].sub+'</span><i>'+MODES[m].ic+'</i></button>';
   });
   h += '</div>';
+  h += '<div class="sec">Entraînement</div><div class="modes" style="grid-template-columns:repeat(3,1fr)">';
+  ["t_dbl","t_tri","t_bull"].forEach(function(m){
+    h += '<button class="mode'+(D.last.mode===m?" on":"")+'" data-a="mode" data-v="'+m+'"><b style="font-size:18px">'+MODES[m].name+'</b><i>'+MODES[m].ic+'</i></button>';
+  });
+  h += '</div>';
   h += '<div class="card rules"><b>Comment jouer : '+MODES[D.last.mode].name+'</b>'+RULES[D.last.mode]+'</div>';
   if (isX01(D.last.mode)){
     h += '<div class="card opt" style="margin-top:10px" data-a="dout"><div><b>Finir sur un double</b><small>Le dernier dart doit être un double</small></div><div class="sw'+(D.last.doubleOut?" on":"")+'"></div></div>';
@@ -1055,6 +1164,18 @@ function vHome(){
     h += '<div class="pc'+(i>=0?" on":"")+'" style="--pc:'+p.color+'" data-a="pick" data-v="'+p.id+'">'+av(p)+'<span class="nm">'+esc(p.name)+(best[p.id]?FIRE:"")+'</span><button class="ed" data-a="editp" data-v="'+p.id+'" aria-label="Modifier">✎</button><span class="ord">'+(i>=0?(solo?"✓":i+1):"")+'</span></div>';
   });
   h += '</div><button class="btn ghost" style="margin-top:10px" data-a="newp">＋ Ajouter un joueur</button>';
+  if (isTrain(D.last.mode) && D.last.sel.length){
+    h += '<div class="card" style="margin-top:10px">'+D.last.sel.filter(known).map(function(id){ var r = record(D.last.mode, id); return '<div class="row" style="justify-content:space-between"><span>'+esc(P(id).name)+'</span><b>Record : '+(r===null?"–":r)+'</b></div>'; }).join("")+'</div>';
+  }
+  if (!solo){
+    h += '<div class="sec">Robots</div><div class="mus">'+BOTS.map(function(b){ var i = D.last.sel.indexOf(b.id); return '<button data-a="pick" data-v="'+b.id+'" class="'+(i>=0?"on":"")+'">🤖 '+b.name.replace("Robot ","")+(i>=0?" · "+(i+1):"")+'</button>'; }).join("")+'</div>';
+  }
+  if (D.last.sel.length===4 && D.last.mode!=="killer"){
+    var sn = D.last.sel.map(function(id){ return esc(P(id).name); });
+    h += '<div class="card opt" style="margin-top:10px" data-a="teams"><div><b>Équipes 2 contre 2</b><small>'+sn[0]+' & '+sn[2]+' contre '+sn[1]+' & '+sn[3]+'</small></div><div class="sw'+(D.last.teams?" on":"")+'"></div></div>';
+  }
+  if (D.tour) h += '<button class="btn alt" style="margin-top:12px" data-a="tour">🏆 Reprendre le tournoi</button>';
+  else if (!solo && D.last.sel.length>=3 && !isTrain(D.last.mode)) h += '<button class="btn alt" style="margin-top:12px" data-a="newtour">🏆 Lancer un tournoi ('+D.last.sel.length+' joueurs)</button>';
   h += '<div class="spacer"></div>';
   var lbl = solo ? "Lancer en solo" : D.last.sel.length>1 ? "Lancer la partie · "+D.last.sel.length+" joueurs" : "Lancer la partie";
   h += '<div class="startbar"><div><button class="btn main" data-a="start"'+(D.last.sel.length?"":" disabled")+'>'+lbl+'</button></div></div>';
@@ -1119,7 +1240,8 @@ function markSvg(n){
 }
 
 function turnStrip(g){
-  var p = P(curId(g)), h = '<div class="turn"><div class="who">'+(g.players.length>1?'À <b>'+esc(p.name)+'</b>':'<b>'+esc(p.name)+'</b>')+'</div>';
+  var id = curId(g), p = P(isTeam(id) ? members(id)[(g.round-1)%2] : id);
+  var h = '<div class="turn"><div class="who">'+(g.players.length>1?'À <b>'+esc(p.name)+'</b>':'<b>'+esc(p.name)+'</b>')+(botOf(id)?' <span>lance…</span>':'')+'</div>';
   for (var i=0;i<3;i++){
     var d = g.darts[i];
     if (!d) h += '<div class="dart">'+(i+1)+'</div>';
@@ -1169,7 +1291,7 @@ function vCricket(g){
 }
 
 function vX01(g){
-  var cid = curId(g), turnMode = D.settings.input!=="dart", duo = g.players.length===2;
+  var cid = curId(g), turnMode = D.settings.input!=="dart" && !botOf(cid), duo = g.players.length===2;
   var h = gameHead(g) + '<div class="xb'+(duo?" duo":"")+'">', lead = leaders(g);
   var order = duo ? g.players : g.players.slice(g.turn).concat(g.players.slice(0,g.turn));
   order.forEach(function(id){
@@ -1185,10 +1307,10 @@ function vX01(g){
     else h += '<div class="xp'+(cur?" cur":"")+'" style="--pc:'+p.color+'">'+av(p)+'<div class="nm">'+esc(p.name)+(lead[id]?FIRE:"")+'<small>Moy. '+avg+' · Dernier '+last+'</small>'+co+'</div><div class="sc" data-roll="'+g.id+id+'">'+s.score+'</div></div>';
   });
   h += '</div>';
-  h += '<div class="seg"><button data-a="inmode" data-v="turn" class="'+(turnMode?"on":"")+'">Par tour</button><button data-a="inmode" data-v="dart" class="'+(turnMode?"":"on")+'"'+(g.darts.length?" disabled":"")+'>Par fléchette</button></div>';
+  if (!botOf(cid)) h += '<div class="seg"><button data-a="inmode" data-v="turn" class="'+(turnMode?"on":"")+'">Par tour</button><button data-a="inmode" data-v="dart" class="'+(turnMode?"":"on")+'"'+(g.darts.length?" disabled":"")+'>Par fléchette</button></div>';
   if (turnMode){
     var buf = V.buf || "";
-    h += '<div class="pad"><div class="disp-in"><span>'+esc(P(cid).name)+'</span><b class="'+(buf?"":"ph")+'">'+(buf||"0")+'</b></div>';
+    h += '<div class="pad"><div class="disp-in"><span>'+esc(isTeam(cid) ? P(members(cid)[(g.round-1)%2]).name : P(cid).name)+'</span><b class="'+(buf?"":"ph")+'">'+(buf||"0")+'</b></div>';
     h += '<div class="quick">'+[26,41,45,60,81,85,100,121,140,180].map(function(q){ return '<button data-a="quick" data-v="'+q+'">'+q+'</button>'; }).join("")+'</div>';
     h += '<div class="keys">';
     for (var n=1;n<=9;n++) h += '<button class="nb" data-a="key" data-v="'+n+'">'+n+'</button>';
@@ -1254,6 +1376,13 @@ function vVariant(g){
   if (g.mode==="killer") return h + vKiller(g);
   h += scoreList(g);
   if (g.mode==="countup") return h + turnStrip(g) + '<div class="pad">'+dartPad(g)+actions(g)+'</div>';
+  if (isTrain(g.mode)){
+    var tt = TRAIN[g.mode][g.round-1], mm = g.mode==="t_dbl" ? 2 : 3;
+    h += targetCard(g.mode==="t_bull" ? "Bulle" : tt===25 ? "Double bulle" : (mm===2?"D":"T")+tt) + turnStrip(g) + '<div class="pad">';
+    if (g.mode==="t_bull") h += '<div class="nums" style="grid-template-columns:1fr 1fr"><button class="nb bull big-hit" data-a="vhit" data-n="25" data-v="1">25</button><button class="nb bull big-hit" data-a="vhit" data-n="25" data-v="2">Bull 50</button></div>';
+    else h += '<button class="nb ok big-hit" data-a="vhit" data-n="'+tt+'" data-v="'+mm+'">Touché ✓</button>';
+    return h + actions(g)+'</div>';
+  }
   var t = g.mode==="shanghai" ? g.round : HALVE[g.round-1];
   h += targetCard(halveName(t)) + turnStrip(g) + '<div class="pad">';
   if (t==="D" || t==="T") h += dartPad(g, t==="D"?2:3);
@@ -1293,6 +1422,7 @@ function vGame(){
       var ts = turnScore(g);
       if (!isX01(g.mode) && g.mode!=="atc" && !isCrk(g.mode)){ var ti = turnInfo(g); ban = '<div class="banner"><b>'+ti.label+'</b><span>'+(g.mode==="killer"?"":"points")+'</span></div>'; }
       else if (g.mode==="cricket" || g.mode==="cut") ban = '<div class="banner"><b>'+ts+'</b><span>marque'+(ts>1?"s":"")+'</span></div>';
+      else if (isTrain(g.mode)) ban = '<div class="banner"><b>'+turnInfo(g).label+'</b><span>réussi</span></div>';
       else if (g.mode==="atc") ban = '<div class="banner"><b>'+ts+'/3</b><span>touché'+(ts>1?"s":"")+'</span></div>';
       else ban = '<div class="banner"><b>'+(ts===180?"180!":ts)+'</b><span>points</span></div>';
     }
@@ -1315,6 +1445,7 @@ function vEnd(){
       return '<div class="st1 '+(pos===1?"first":pos===3?"third":"second")+'" style="--pc:'+p.color+'">'+av(p)+'<b>'+esc(p.name)+(pos===1?FIRE:"")+'</b><div class="blk">'+pos+'</div></div>';
     }).join("")+'</div>';
   }
+  if (g.newT && g.newT.length) h += '<div class="card news">'+g.newT.map(esc).join("<br>")+'</div>';
   h += '<div class="sgrid">'+statBoxes(g.mode, k)+'</div>';
   if (g.players.length>1){
     h += '<div class="rank">';
@@ -1324,7 +1455,7 @@ function vEnd(){
     });
     h += '</div>';
   }
-  h += '<div style="display:grid;gap:10px;margin-top:22px"><button class="btn main" data-a="again">↻ Revanche</button>'+
+  h += '<div style="display:grid;gap:10px;margin-top:22px">'+(g.tm ? '<button class="btn main" data-a="tour">🏆 '+(g.draw==="tie"?"Rejouer le match":"Retour au tournoi")+'</button>' : '<button class="btn main" data-a="again">↻ Revanche</button>')+
        '<button class="btn alt" data-a="undo">↶ Annuler le dernier dart</button>'+
        '<button class="btn alt" data-a="home">Menu</button></div>';
   return h;
@@ -1339,14 +1470,17 @@ function statBoxes(mode, k){
 
 function PG(rec, id){
   var p = null; for (var i=0;i<D.players.length;i++) if (D.players[i].id===id) p = D.players[i];
-  return p || {id:id, name:(rec && rec.names && rec.names[id]) || "Ancien joueur", color:"#5c6370"};
+  if (p || botOf(id)) return p || botOf(id);
+  return {id:id, name:(rec && rec.names && rec.names[id]) || "Ancien joueur", color:"#5c6370"};
 }
 function aggregate(pid, games){
   var a = {played:0, won:0, darts:0, misses:0, other:0, cnt:{}, T:0, Dd:0, bull:0,
            xd:0, xp:0, best:0, n180:0, n140:0, n100:0, n60:0, co:0, cd:0, cm:0, cbest:0, atcBest:0, recorded:0};
   games.forEach(function(g){
-    if (g.players.indexOf(pid)<0) return;
-    a.played++; if (g.winner===pid && !g.draw) a.won++;
+    var mine = g.players.indexOf(pid)>=0 ? pid : g.players.filter(function(x){ return isTeam(x) && members(x).indexOf(pid)>=0; })[0];
+    if (!mine) return;
+    a.played++; if (g.winner===mine && !g.draw) a.won++;
+    if (mine!==pid) return;   // en équipe : seules les victoires comptent par joueur
     var k = g.stats[pid] || {};
     if (isCrk(g.mode)){ a.cd += k.darts||0; a.cm += k.marks||0; a.cbest = Math.max(a.cbest, k.best||0); }
     else if (g.mode==="atc"){ if (g.winner===pid && k.darts && (!a.atcBest || k.darts<a.atcBest)) a.atcBest = k.darts; }
@@ -1383,19 +1517,23 @@ function heatBlock(a){
 }
 function vStats(){
   var h = '<div class="top"><h2>Stats</h2></div>';
-  if (!D.players.length) return h+'<div class="card empty">Ajoute des joueurs pour voir leurs stats.</div>'+tabs("stats");
+  if (!D.players.length) return h+'<div class="card empty">Ajoute des joueurs pour voir leurs stats.</div><button class="btn ghost" style="margin-top:10px" data-a="restore">Restaurer une sauvegarde</button>'+tabs("stats");
   if (!V.sp || !D.players.some(function(p){ return p.id===V.sp; })) V.sp = D.players[0].id;
   h += '<div class="chips">'+D.players.map(function(p){
     return '<button class="row" data-a="sp" data-v="'+p.id+'" style="flex:none;padding:5px 12px 5px 5px;border-radius:30px;background:var(--panel);border:2px solid '+(p.id===V.sp?"var(--acc)":"transparent")+'">'+av(p,"sm")+'<b style="font-size:14px">'+esc(p.name)+'</b></button>';
   }).join("")+'</div>';
   var p = P(V.sp), a = aggregate(p.id, D.games), rows = ranking();
+  var king = evening();
+  if (king) h += '<div class="card news" style="margin:0">👑 Roi de la soirée : '+esc(king.names)+' ('+king.won+' victoire'+(king.won>1?"s":"")+')</div>';
   if (rows.length){
     h += '<div class="sec">Classement</div><div class="rank" style="margin:0 0 14px">'+rows.map(function(r,i){
-      return '<div class="rk"><span class="pos">'+(i+1)+'</span>'+av(r.p,"sm")+'<span class="nm">'+esc(r.p.name)+(r.fire?FIRE:"")+'</span><span class="st">'+r.won+' victoire'+(r.won>1?"s":"")+'<br>'+pct(r.won,r.played)+'</span></div>';
+      return '<div class="rk"><span class="pos">'+(i+1)+'</span>'+av(r.p,"sm")+'<span class="nm">'+esc(r.p.name)+(r.fire?FIRE:"")+'</span><span class="st">'+r.won+' victoire'+(r.won>1?"s":"")+'<br>'+pct(r.won,r.played)+(streak(r.p.id)>1?' · série de '+streak(r.p.id):'')+'</span></div>';
     }).join("")+'</div>';
   }
   h += '<div class="card" style="margin-top:8px"><div class="row">'+av(p)+'<div class="grow"><b style="font-size:19px">'+esc(p.name)+'</b><div class="mute">'+a.played+' partie'+(a.played>1?"s":"")+' · '+a.won+' victoire'+(a.won>1?"s":"")+'</div></div><button class="ed ib" data-a="editp" data-v="'+p.id+'">✎</button></div>'+
        '<div class="sgrid">'+sb(pct(a.won,a.played),"Victoires")+sb(pct(a.recorded-a.misses,a.recorded),"Précision")+sb(a.recorded,"Fléchettes")+'</div></div>';
+  var got = trophyIds(p.id);
+  h += '<div class="sec">Trophées · '+got.length+' / '+TROPHIES.length+'</div><div class="card"><div class="troph">'+TROPHIES.map(function(t){ return '<div class="'+(got.indexOf(t.id)>=0?"on":"")+'"><i>'+t.e+'</i><b>'+t.n+'</b><span>'+t.d+'</span></div>'; }).join("")+'</div></div>';
   h += '<div class="sec">Zones touchées</div><div class="card">'+heatBlock(a)+
        (a.recorded?'<div class="sgrid">'+sb(pct(a.T,a.recorded),"Triples")+sb(pct(a.Dd,a.recorded),"Doubles")+sb(a.bull,"Bulls")+'</div>':'')+'</div>';
   h += '<div class="sec">501 / 301</div><div class="card"><div class="sgrid" style="margin-top:0">'+
@@ -1409,6 +1547,7 @@ function vStats(){
        '<div class="opt" data-a="voice" style="border-top:1px solid var(--line)"><div><b>Annonce des scores</b><small>Voix féminine à la fin de chaque tour</small></div><div class="sw'+(D.settings.voice!==false?" on":"")+'"></div></div>'+
        '<div class="opt" data-a="popups" style="border-top:1px solid var(--line)"><div><b>Pop-ups entre les tours</b><small>Emoji, phrase et musique pendant 5 s</small></div><div class="sw'+(D.settings.popups!==false?" on":"")+'"></div></div>'+
        (GIPHY_KEY ? '<div class="opt" data-a="gifs" style="border-top:1px solid var(--line)"><div><b>GIFs dans les pop-ups</b><small>Messi, Mbappé, ratés… (internet requis)</small></div><div class="sw'+(D.settings.gifs!==false?" on":"")+'"></div></div>' : '')+'</div>';
+  h += '<div class="sec">Sauvegarde</div><div class="card"><div style="display:grid;gap:8px"><button class="btn alt" data-a="backup">⬇︎ Sauvegarder mes joueurs et stats</button><button class="btn ghost" data-a="restore">Restaurer une sauvegarde</button></div></div>';
   return h + '<div class="spacer" style="height:90px"></div>' + tabs("stats");
 }
 function vHist(){
@@ -1464,6 +1603,7 @@ function vSheet(){
     if (e.photo) h += '<button class="mute" style="font-weight:700;font-size:14px" data-a="nophoto">Retirer la photo</button>';
     h += '<input class="field" id="pname" maxlength="16" placeholder="Pseudo" value="'+esc(e.name||"")+'" autocomplete="off">';
     h += '<div class="colors">'+COLORS.map(function(c){ return '<button data-a="color" data-v="'+c+'" class="'+(e.color===c?"on":"")+'" style="background:'+c+';color:'+c+'"></button>'; }).join("")+'</div>';
+    h += '<b style="font-size:14px">Musique d\'entrée</b><div class="mus">'+MUSICS.map(function(m){ return '<button data-a="music" data-v="'+m[0]+'" class="'+((e.music||"")===m[0]?"on":"")+'">'+m[1]+'</button>'; }).join("")+'</div>';
     h += '<button class="btn main" data-a="savep">Enregistrer</button>';
     if (e.id) h += '<button class="btn ghost" style="color:var(--red);border-color:rgba(255,59,92,.4)" data-a="delp">Supprimer ce joueur</button>';
     return h + '</div></div></div>';
@@ -1484,11 +1624,15 @@ function vSheet(){
 }
 
 function render(){
-  var h = V.view==="game" ? vGame() : V.view==="end" ? vEnd() : V.view==="stats" ? vStats() : V.view==="hist" ? vHist() : vHome();
+  var h = V.view==="game" ? vGame() : V.view==="tour" ? vTour() : V.view==="end" ? vEnd() : V.view==="stats" ? vStats() : V.view==="hist" ? vHist() : vHome();
   var app = $("#app");
   app.classList.toggle("enter", V.view!==V.shown); V.shown = V.view;
-  app.innerHTML = h + vSheet();
+  app.classList.toggle("playing", V.view==="game");
+  app.innerHTML = h + vSheet() + vWalk();
+  layout();
   roll();
+  botPlan();
+  wake();
 }
 var ROLL = {};
 function roll(){
@@ -1540,6 +1684,7 @@ document.addEventListener("click", function(ev){
   var el = ev.target.closest("[data-a]"); if (!el) return;
   if (el.dataset.a==="closesheet" && ev.target.closest("[data-stop]") && el.classList.contains("sheet-bg")) return;
   var a = el.dataset.a, v = el.dataset.v;
+  if (V.view==="game" && D.current && botOf(curId(D.current)) && (/^(hit|vhit|ahit|miss|ok|quick|key)$/.test(a) || (a==="next" && !D.current.locked))) return;
   switch(a){
     case "mode": D.last.mode = v; SFX.click(); save(); render(); break;
     case "dout": D.last.doubleOut = !D.last.doubleOut; save(); render(); break;
@@ -1563,18 +1708,34 @@ document.addEventListener("click", function(ev){
       V.sheet = null; V.edit = null; save(); render(); break;
     case "delp":
       var did = V.edit.id;
-      if (D.current && !D.current.winner && D.current.players.indexOf(did)>=0){ toast("Ce joueur est dans la partie en cours"); return; }
+      if (D.current && !D.current.winner && playedBy(D.current, did)){ toast("Ce joueur est dans la partie en cours"); return; }
+      if (D.tour && !D.tour.champion && D.tour.rounds[0].some(function(m){ return m.a===did || m.b===did; })){ toast("Ce joueur est dans le tournoi en cours"); return; }
       if (!confirm("Supprimer "+V.edit.name+" ? Ses parties restent dans l'historique.")) return;
       D.players = D.players.filter(function(p){ return p.id!==did; });
       D.last.sel = D.last.sel.filter(function(x){ return x!==did; });
       V.sheet = null; save(); render(); break;
-    case "closesheet": V.sheet = null; render(); break;
+    case "closesheet":
+      var paused = V.sheet==="quit";
+      V.sheet = null; V.edit = null; walkStop(); if (paused && D.current && D.current.locked) armNext(); render(); break;
+    case "teams": D.last.teams = !D.last.teams; save(); render(); break;
+    case "music":
+      keepName(); walkStop();
+      if (v==="file"){ $("#song").click(); break; }
+      V.edit.music = v; render(); walkPlay(V.edit); break;
+    case "walkskip": walkEnd(); break;
+    case "backup": backup(); break;
+    case "restore": $("#restore").click(); break;
+    case "newtour": newTour(); break;
+    case "tour": commitTour(); clearTimeout(timer); walkStop(); if (D.current && D.current.winner){ D.current = null; D.undo = []; } V.view = "tour"; save(); window.scrollTo(0,0); render(); break;
+    case "tplay": tourPlay(); break;
+    case "tquit": if (confirm("Abandonner le tournoi ?")){ D.tour = null; D.current = D.current && D.current.tm ? null : D.current; V.view = "home"; save(); render(); } break;
     case "start":
       if (!D.last.sel.length) return;
       if (D.last.mode==="killer" && D.last.sel.length<2){ toast("Killer : il faut au moins 2 joueurs"); return; }
       if (D.current && !D.current.winner && !confirm("Une partie est en cours. La remplacer ?")) return;
-      D.current = newGame(D.last.mode, D.last.sel.filter(function(id){ return D.players.some(function(p){return p.id===id;}); }), {doubleOut:D.last.doubleOut});
-      D.undo = []; V.view = "game"; V.mult = 1; SFX.close(); gifWarm(); save(); render(); break;
+      var ids = D.last.sel.filter(known);
+      if (D.last.teams && ids.length===4 && D.last.mode!=="killer") ids = ["T:"+ids[0]+"|"+ids[2], "T:"+ids[1]+"|"+ids[3]];
+      startGame(D.last.mode, ids, {doubleOut:D.last.doubleOut}); break;
     case "resume": V.view = "game"; if (D.current.locked) armNext(); render(); break;
     case "mult": V.mult = +el.dataset.m; SFX.click(); render(); break;
     case "hit":
@@ -1595,10 +1756,10 @@ document.addEventListener("click", function(ev){
     case "next": nextTurn(true); break;
     case "quit": V.sheet = "quit"; clearTimeout(timer); render(); break;
     case "abandon": D.current = null; D.undo = []; V.sheet = null; V.view = "home"; save(); render(); break;
-    case "home": clearTimeout(timer); V.sheet = null; V.view = "home"; if (D.current && D.current.winner){ D.current = null; D.undo = []; } save(); render(); break;
+    case "home": commitTour(); walkStop(); clearTimeout(timer); V.sheet = null; V.view = "home"; if (D.current && D.current.winner){ D.current = null; D.undo = []; } save(); render(); break;
     case "again":
       var g = D.current, order = g.players.slice(1).concat(g.players.slice(0,1));
-      D.current = newGame(g.mode, order, g.opts); D.undo = []; hush(); V.view = "game"; gifWarm(); save(); render(); break;
+      walkStop(); D.current = newGame(g.mode, order, g.opts); D.undo = []; hush(); V.view = "game"; gifWarm(); save(); render(); break;
     case "go": V.view = v; V.sheet = null; window.scrollTo(0,0); render(); break;
     case "solo":
       D.last.solo = v==="1";
@@ -1627,11 +1788,347 @@ document.addEventListener("keydown", function(e){
 $("#photo").addEventListener("change", function(){ if (this.files[0]) readPhoto(this.files[0]); this.value=""; });
 document.addEventListener("gesturestart", function(e){ e.preventDefault(); });
 
+/* ---------- lancement d'une partie ---------- */
+function startGame(mode, ids, opts, tm){
+  hush(); walkStop();
+  D.current = newGame(mode, ids, opts);
+  if (tm) D.current.tm = tm;
+  D.undo = []; V.view = "game"; V.mult = 1; V.sheet = null; V.pop = null;
+  var list = [];
+  ids.forEach(function(id){ members(id).forEach(function(m){ if (P(m).music) list.push(m); }); });
+  if (list.length && D.settings.sound){ V.walk = {list:list, i:-1}; walkNext(); }
+  else SFX.close();
+  gifWarm(); save(); window.scrollTo(0,0); render();
+}
+
+/* ---------- musiques d'entrée ---------- */
+var MUSICS = [["","Aucune"],["stade","Stade"],["rock","Rock"],["arcade","Arcade"],["western","Western"],["boss","Boss"],["file","Mon son…"]];
+var TUNES = {   // [forme d'onde, durée d'une note, notes (0 = silence)]
+  stade:["square",.2,[392,0,392,392,0,523,0,659,0,587,523,0,587,659,784,784]],
+  rock:["sawtooth",.18,[165,165,330,165,165,294,165,165,262,165,165,247,262,294,330,330]],
+  arcade:["square",.11,[523,659,784,1047,784,1047,1319,1047,587,740,880,1175,880,1175,1480,1568,1568,0,1568]],
+  western:["triangle",.24,[440,587,440,587,440,0,349,392,294,0,440,587,587]],
+  boss:["sawtooth",.3,[110,110,131,110,0,104,104,98,98,0,110,220]]
+};
+var walkGain = null, walkTimer = null;
+function walkStop(){
+  clearTimeout(walkTimer); V.walk = null;
+  if (walkGain){ try { walkGain.disconnect(); } catch(e){} walkGain = null; }
+}
+function walkPlay(p){
+  if (walkGain){ try { walkGain.disconnect(); } catch(e){} walkGain = null; }
+  if (!p || !p.music || !D.settings.sound) return;
+  try {
+    actx();
+    var g = AC.createGain(); g.connect(AC.destination); walkGain = g;
+    var t0 = AC.currentTime + 0.05;
+    if (p.music==="file"){
+      if (!p.song) return;
+      var bin = atob(p.song.split(",")[1]), buf = new Uint8Array(bin.length);
+      for (var i=0;i<bin.length;i++) buf[i] = bin.charCodeAt(i);
+      AC.decodeAudioData(buf.buffer, function(b){
+        if (walkGain!==g) return;
+        var src = AC.createBufferSource(); src.buffer = b; src.connect(g);
+        g.gain.setValueAtTime(1, AC.currentTime+5); g.gain.linearRampToValueAtTime(0.0001, AC.currentTime+6);
+        src.start(); src.stop(AC.currentTime+6);
+      }, function(){ toast("Son illisible"); });
+      return;
+    }
+    var t = TUNES[p.music]; if (!t) return;
+    t[2].forEach(function(f, n){
+      if (!f) return;
+      var last = n===t[2].length-1, st = t0+n*t[1], dur = last ? t[1]*4 : t[1]*0.95;
+      [1, 0.5].forEach(function(mul){
+        var o = AC.createOscillator(), v = AC.createGain();
+        o.type = t[0]; o.frequency.value = f*mul;
+        v.gain.setValueAtTime(0.0001, st);
+        v.gain.exponentialRampToValueAtTime(t[0]==="triangle" ? .2 : .07, st+.015);
+        v.gain.exponentialRampToValueAtTime(0.0001, st+dur);
+        o.connect(v); v.connect(g); o.start(st); o.stop(st+dur+.03);
+      });
+    });
+  } catch(e){}
+}
+function walkNext(){
+  var w = V.walk; if (!w) return;
+  clearTimeout(walkTimer); w.i++;
+  if (w.i>=w.list.length){ walkEnd(); return; }
+  var p = P(w.list[w.i]);
+  walkPlay(p);
+  walkTimer = setTimeout(function(){ walkNext(); render(); }, p.music==="file" ? 6000 : 4200);
+}
+function walkEnd(){ walkStop(); render(); }
+function vWalk(){
+  if (!V.walk || V.view!=="game") return "";
+  var p = P(V.walk.list[V.walk.i]);
+  return '<div class="walk" style="--pc:'+p.color+'" data-a="walkskip"><small>Voici</small>'+av(p)+'<h2>'+esc(p.name)+'</h2><small>touche pour passer</small></div>';
+}
+
+/* ---------- robots ---------- */
+function throwAt(n, m, sigma){
+  // vise (n,m) sur une cible réelle (mm), avec une dispersion propre au niveau
+  var r = n===25 ? 0 : m===3 ? 103 : m===2 ? 166 : 135;
+  var a = n===25 ? 0 : ORDER.indexOf(n)*18*Math.PI/180;
+  var u = Math.sqrt(-2*Math.log(1-Math.random())), v = Math.random()*2*Math.PI;
+  var x = r*Math.sin(a) + sigma*u*Math.cos(v), y = r*Math.cos(a) + sigma*u*Math.sin(v);
+  var d = Math.sqrt(x*x+y*y);
+  if (d<=6.35) return {n:25, m:2};
+  if (d<=15.9) return {n:25, m:1};
+  if (d>170) return {n:0, m:1};
+  var deg = (Math.atan2(x,y)*180/Math.PI+360+9)%360;
+  return {n:ORDER[Math.floor(deg/18)%20], m: d>=99 && d<=107 ? 3 : d>=162 ? 2 : 1};
+}
+function botAim(g, id){
+  var s = g.st[id], m = g.mode, lvl = botOf(id).level, i;
+  var others = g.players.filter(function(o){ return o!==id; });
+  if (isX01(m)){
+    var c = checkout(s.score, 3-g.darts.length, g.opts.doubleOut);
+    if (c) return c[0];
+    if (s.score<=60){
+      var lay = [s.score-32, s.score-40, s.score-16, s.score-8];
+      for (i=0;i<lay.length;i++) if (lay[i]>=1 && lay[i]<=20) return {n:lay[i], m:1};
+      return {n:1, m:1};
+    }
+    return {n:20, m: lvl===1 ? 1 : 3};
+  }
+  if (isCrk(m)){
+    var tm = function(n){ return {n:n, m: n===25 ? 2 : lvl===1 ? 1 : 3}; };
+    var mine = CRK.filter(function(n){ return s.marks[n]<3; });
+    var score_ = CRK.filter(function(n){ return s.marks[n]>=3 && others.some(function(o){ return g.st[o].marks[n]<3; }); });
+    var pts = others.map(function(o){ return g.st[o].points; });
+    var behind = pts.length && (m==="cut" ? s.points>Math.min.apply(null,pts) : s.points<Math.max.apply(null,pts));
+    if (behind && score_.length) return tm(score_[0]);
+    return tm(mine[0] || score_[0] || 25);
+  }
+  if (m==="atc") return {n:s.target, m: s.target===25 ? 1 : lvl===3 && s.target<18 ? 3 : 1};
+  if (m==="shanghai") return {n:g.round, m: lvl===1 ? 1 : 3};
+  if (m==="halve"){ var t = HALVE[g.round-1]; return t==="D" ? {n:16,m:2} : t==="T" ? {n:20,m:3} : {n:t, m: t===25 || lvl===1 ? 1 : 3}; }
+  if (m==="killer"){
+    if (s.marks<3) return {n:s.num, m: lvl===3 ? 3 : 1};
+    var foe = others.filter(function(o){ return g.st[o].lives>0; })[0];
+    return {n: foe ? g.st[foe].num : s.num, m: lvl===3 ? 3 : 1};
+  }
+  if (isTrain(m)){ var tt = TRAIN[m][g.round-1]; return {n:tt, m: tt===25 ? 2 : m==="t_dbl" ? 2 : 3}; }
+  return {n:20, m: lvl===1 ? 1 : 3};
+}
+var botTimer = null;
+function botReady(){
+  var g = D.current;
+  return V.view==="game" && g && !g.winner && !g.locked && !V.pop && !V.sheet && !V.walk && botOf(curId(g));
+}
+function botPlan(){
+  clearTimeout(botTimer);
+  if (!botReady()) return;
+  botTimer = setTimeout(function(){
+    if (!botReady()) return;
+    var g = D.current, id = curId(g), a = botAim(g, id), d = throwAt(a.n, a.m, botOf(id).sigma);
+    throwDart(d.n, d.m);
+  }, window.DD_BOT_MS || 1100);
+}
+function botAvg(level){   // moyenne de points sur 3 fléchettes au triple 20
+  var t = 0, N = 4000;
+  for (var i=0;i<N*3;i++){ var d = throwAt(20, level===1?1:3, BOTS[level-1].sigma); t += d.n*d.m; }
+  return t/N;
+}
+
+/* ---------- records, séries, trophées ---------- */
+function record(mode, pid){
+  var best = null;
+  D.games.forEach(function(g){ if (g.mode===mode && g.stats[pid]) best = Math.max(best||0, g.stats[pid].points||0); });
+  return best;
+}
+function wonBy(g, pid){ return !g.draw && members(g.winner).indexOf(pid)>=0; }
+function playedBy(g, pid){ return g.players.some(function(x){ return members(x).indexOf(pid)>=0; }); }
+function streak(pid){
+  var n = 0;
+  for (var i=0;i<D.games.length;i++){
+    var g = D.games[i];
+    if (g.players.length<2 || !playedBy(g,pid)) continue;
+    if (!wonBy(g,pid)) break;
+    n++;
+  }
+  return n;
+}
+function bestStreak(pid){
+  var n = 0, best = 0;
+  D.games.forEach(function(g){ if (g.players.length<2 || !playedBy(g,pid)) return; n = wonBy(g,pid) ? n+1 : 0; if (n>best) best = n; });
+  return best;
+}
+function evening(){
+  var since = Date.now()-12*36e5, w = {}, names = {};
+  D.games.forEach(function(g){
+    if (g.date<since || g.players.length<2 || g.draw) return;
+    members(g.winner).forEach(function(m){ if (!botOf(m)){ w[m] = (w[m]||0)+1; names[m] = P(m).name; } });
+  });
+  var top = 0; for (var k in w) if (w[k]>top) top = w[k];
+  if (!top) return null;
+  return {won:top, names:Object.keys(w).filter(function(k){ return w[k]===top; }).map(function(k){ return names[k]; }).join(" & ")};
+}
+var TROPHIES = [
+  {id:"win", e:"🥇", n:"Baptême", d:"Gagner une partie", ok:function(a){ return a.won>=1; }},
+  {id:"win10", e:"🏅", n:"Habitué", d:"10 victoires", ok:function(a){ return a.won>=10; }},
+  {id:"play20", e:"🍻", n:"Pilier de bar", d:"20 parties jouées", ok:function(a){ return a.played>=20; }},
+  {id:"ton", e:"💯", n:"Ton !", d:"100 ou plus en un tour (501/301)", ok:function(a){ return a.best>=100; }},
+  {id:"max", e:"🚀", n:"180", d:"Le tour parfait", ok:function(a){ return a.n180>=1; }},
+  {id:"nine", e:"🦄", n:"Neuf marques", d:"9 marques en un tour de cricket", ok:function(a){ return a.cbest>=9; }},
+  {id:"tri", e:"🔨", n:"Marteau", d:"25 triples", ok:function(a){ return a.T>=25; }},
+  {id:"bull", e:"🐂", n:"Matador", d:"15 bulles", ok:function(a){ return a.bull>=15; }},
+  {id:"fart", e:"💨", n:"Roi du pet", d:"50 fléchettes ratées", ok:function(a){ return a.misses>=50; }},
+  {id:"fire", e:"🔥", n:"En feu", d:"3 victoires d'affilée", ok:function(a,p){ return bestStreak(p)>=3; }},
+  {id:"robot", e:"🤖", n:"Casseur de robot", d:"Battre le robot pro", ok:function(a,p){ return D.games.some(function(g){ return g.players.indexOf("bot:3")>=0 && wonBy(g,p); }); }},
+  {id:"cup", e:"🏆", n:"Champion", d:"Gagner un tournoi", ok:function(a,p){ return (D.cups||[]).indexOf(p)>=0; }}
+];
+function trophyIds(pid){
+  var a = aggregate(pid, D.games);
+  return TROPHIES.filter(function(t){ return t.ok(a, pid); }).map(function(t){ return t.id; });
+}
+
+/* ---------- tournoi (élimination directe) ---------- */
+function newTour(){
+  var ids = D.last.sel.filter(known);
+  if (ids.length<3) return;
+  for (var i=ids.length-1;i>0;i--){ var j = Math.floor(Math.random()*(i+1)), t = ids[i]; ids[i] = ids[j]; ids[j] = t; }
+  var size = 2; while (size<ids.length) size *= 2;
+  var byes = size-ids.length, first = [], k = 0;
+  for (i=0;i<size/2;i++) first.push(i<byes ? {a:ids[k++], b:null, w:null} : {a:ids[k++], b:ids[k++], w:null});
+  first.forEach(function(m){ if (!m.b) m.w = m.a; });
+  D.tour = {id:uid(), mode:D.last.mode, opts:{doubleOut:D.last.doubleOut}, rounds:[first], champion:null};
+  advanceTour(); V.view = "tour"; save(); window.scrollTo(0,0); render();
+}
+function advanceTour(){
+  var T = D.tour; if (!T || T.champion) return;
+  var last = T.rounds[T.rounds.length-1];
+  if (!last.every(function(m){ return m.w; })) return;
+  if (last.length===1){
+    T.champion = last[0].w;
+    if (!botOf(T.champion)) (D.cups = D.cups||[]).push(T.champion);
+    return;
+  }
+  var next = [];
+  for (var i=0;i<last.length;i+=2) next.push({a:last[i].w, b:last[i+1].w, w:null});
+  T.rounds.push(next);
+}
+function nextMatch(){
+  var T = D.tour; if (!T || T.champion) return null;
+  var r = T.rounds.length-1, l = T.rounds[r];
+  for (var i=0;i<l.length;i++) if (!l[i].w) return {r:r, i:i, m:l[i]};
+  return null;
+}
+function commitTour(){
+  var g = D.current, T = D.tour;
+  if (!g || !g.winner || !g.tm || !T || g.tm.t!==T.id || g.draw==="tie") return;
+  var m = T.rounds[g.tm.r][g.tm.i];
+  if (m.w) return;
+  m.w = g.winner; advanceTour(); save();
+  if (T.champion) setTimeout(function(){ confetti(); SFX.win(); }, 200);
+}
+function tourPlay(){
+  var x = nextMatch(); if (!x) return;
+  if (D.current && !D.current.winner && !(D.current.tm && D.current.tm.t===D.tour.id) && !confirm("Une partie est en cours. La remplacer ?")) return;
+  if (D.current && !D.current.winner && D.current.tm && D.current.tm.t===D.tour.id){ V.view = "game"; if (D.current.locked) armNext(); render(); return; }
+  startGame(D.tour.mode, [x.m.a, x.m.b], D.tour.opts, {t:D.tour.id, r:x.r, i:x.i});
+}
+function vTour(){
+  var T = D.tour;
+  if (!T){ V.view = "home"; return vHome(); }
+  var x = nextMatch(), size = T.rounds[0].length*2;
+  var h = '<div class="top"><h2>🏆 Tournoi · '+MODES[T.mode].name+'</h2></div>';
+  if (T.champion){
+    var c = P(T.champion);
+    h += '<div class="win" style="padding-top:4px"><div class="crown">👑</div>'+av(c,"lg")+'<h1>'+esc(c.name)+'</h1><p>remporte le tournoi</p></div>';
+  }
+  T.rounds.forEach(function(r, ri){
+    var n = size/Math.pow(2,ri);
+    h += '<div class="sec">'+(n===2?"Finale":n===4?"Demi-finales":"Quarts de finale")+'</div>';
+    r.forEach(function(m, mi){
+      var side = function(id, cls){
+        if (!id) return '<div class="s '+cls+' lost"><span>Qualifié d\'office</span></div>';
+        var p = P(id);
+        return '<div class="s '+cls+(m.w && m.w!==id?" lost":"")+'">'+av(p,"sm")+'<span>'+esc(p.name)+(m.w===id && m.b?" ✓":"")+'</span></div>';
+      };
+      h += '<div class="mch'+(x && x.r===ri && x.i===mi?" next":"")+'">'+side(m.a,"")+'<em>VS</em>'+side(m.b,"r")+'</div>';
+    });
+  });
+  h += '<div style="display:grid;gap:10px;margin-top:18px">';
+  if (x) h += '<button class="btn main" data-a="tplay">Jouer : '+esc(P(x.m.a).name)+' – '+esc(P(x.m.b).name)+'</button>';
+  h += T.champion ? '<button class="btn main" data-a="tquit">Terminer</button>' : '<button class="btn ghost" style="color:var(--red)" data-a="tquit">Abandonner le tournoi</button>';
+  h += '<button class="btn alt" data-a="home">Menu</button></div>';
+  return h;
+}
+
+/* ---------- grand écran : tableau à gauche, saisie à droite ---------- */
+function layout(){
+  var game = $("#app .game"); if (!game) return;
+  var gl = document.createElement("div"), gr = document.createElement("div");
+  gl.className = "gl"; gr.className = "gr";
+  Array.prototype.slice.call(game.children).forEach(function(c){
+    if (c.classList.contains("ghead")) return;
+    (/(^| )(turn|seg|pad)( |$)/.test(c.className) ? gr : gl).appendChild(c);
+  });
+  game.appendChild(gl); game.appendChild(gr);
+}
+
+/* ---------- écran qui reste allumé ---------- */
+var lock = null, locking = false;
+function wake(){
+  if (!navigator.wakeLock) return;
+  var want = (V.view==="game" || V.view==="tour" || V.view==="end") && document.visibilityState==="visible";
+  if (want && !lock && !locking){
+    locking = true;
+    navigator.wakeLock.request("screen").then(function(l){
+      lock = l; locking = false;
+      l.addEventListener("release", function(){ if (lock===l) lock = null; });
+    }).catch(function(){ locking = false; });
+  } else if (!want && lock){ lock.release().catch(function(){}); lock = null; }
+}
+document.addEventListener("visibilitychange", wake);
+
+/* ---------- sauvegarde ---------- */
+function backup(){
+  var data = JSON.stringify({app:"davedarts", v:1, date:Date.now(), players:D.players, games:D.games, cups:D.cups||[], settings:D.settings});
+  var name = "davedarts-sauvegarde-"+new Date().toISOString().slice(0,10)+".json";
+  var file = null;
+  try { file = new File([data], name, {type:"application/json"}); } catch(e){}
+  if (file && navigator.canShare && navigator.canShare({files:[file]})){
+    navigator.share({files:[file]}).catch(function(){});
+    return;
+  }
+  var a = document.createElement("a"); a.href = URL.createObjectURL(file || new Blob([data])); a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+}
+function restore(text){
+  var d = null;
+  // les textes affichés ne doivent pas contenir de balises (hors retour à la ligne des résumés)
+  try { d = JSON.parse(text, function(k,v){ return typeof v==="string" ? v.replace(/<(?!br>)/g,"") : v; }); } catch(e){}
+  if (!d || d.app!=="davedarts" || !Array.isArray(d.players) || !Array.isArray(d.games)){ toast("Ce fichier n'est pas une sauvegarde Dave Darts"); return; }
+  if (!confirm("Remplacer tes joueurs et ton historique par cette sauvegarde ("+d.players.length+" joueurs, "+d.games.length+" parties) ?")) return;
+  d.players.forEach(function(p){
+    if (!/^#[0-9a-f]{6}$/i.test(p.color)) p.color = COLORS[0];
+    if (p.photo && !/^data:image\/[a-z]+;base64,[A-Za-z0-9+\/=]+$/.test(p.photo)) delete p.photo;
+  });
+  D.players = d.players; D.games = d.games.filter(function(g){ return MODES[g.mode]; });
+  D.cups = d.cups || []; D.settings = d.settings || D.settings;
+  D.current = null; D.undo = []; D.tour = null; D.last.sel = [];
+  save(); toast("Sauvegarde restaurée"); render();
+}
+$("#restore").addEventListener("change", function(){
+  var f = this.files[0]; this.value = "";
+  if (f) f.text().then(restore);
+});
+$("#song").addEventListener("change", function(){
+  var f = this.files[0]; this.value = "";
+  if (!f || !V.edit) return;
+  if (f.size>700*1024){ toast("Son trop lourd : 700 Ko maximum"); return; }
+  var rd = new FileReader();
+  rd.onload = function(){ keepName(); V.edit.song = rd.result; V.edit.music = "file"; render(); walkPlay(V.edit); };
+  rd.readAsDataURL(f);
+});
+
 if (D.current && D.current.locked && !D.current.winner) armNext();
 if (D.current && !D.current.winner) gifWarm();
 render();
 if ("serviceWorker" in navigator && location.protocol!=="file:") navigator.serviceWorker.register("sw.js").catch(function(){});
-window.__DD = {D:function(){return D;}, voice:function(){ return {said:V.said||null, spoken:V.spoken||null, log:V.log||[]}; }, fartReady:function(){ return FART_BUF ? FART_BUF.duration : 0; }};
+window.__DD = {botAvg:botAvg, D:function(){return D;}, voice:function(){ return {said:V.said||null, spoken:V.spoken||null, log:V.log||[]}; }, fartReady:function(){ return FART_BUF ? FART_BUF.duration : 0; }};
 })();
 </script>
 </body>

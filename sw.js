@@ -1,5 +1,5 @@
 /* Dave Darts : ouverture hors ligne. Page en réseau d'abord (3 s), sinon cache. */
-var CACHE = "dd-v7";
+var CACHE = "dd-v8";
 var VOIX = "dd-voix-1";  /* à renommer seulement si les enregistrements changent */
 var CLIPS = ["bust", "win", "draw", "end", "last", "halve", "killer", "life", "out", "shanghai"];
 [15, 16, 17, 18, 19, 20, 25].forEach(function (n) { CLIPS.push("o" + n, "f" + n); });
